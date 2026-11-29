@@ -347,6 +347,101 @@
   #vidDlg video { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 2px; }
   .vid-close { position: absolute; top: -44px; right: 0; background: var(--paper-2); }
 
+
+  /* ============================================================
+     CHUYỂN ĐỘNG: mượn cách tương tác của trang kể chuyện theo cuộn, giữ chất sổ tay.
+     1) bìa sổ mở rồi các mảnh giấy rơi vào chỗ (chỉ lần đầu mỗi phiên)
+     2) §3 câu hỏi: cuộn để lật thẻ   3) §5 thẻ sưu tập nghiêng và lật
+     4) thanh tiến độ, dấu thoi, trang hiện dần, mặt bàn tối lại ở §4
+     ============================================================ */
+  .progress { position: fixed; left: 0; top: 0; width: 100%; height: 3px; z-index: 45; background: var(--rose); transform-origin: 0 50%; transform: scaleX(var(--p, 0)); pointer-events: none; }
+  .rail { position: fixed; right: 4px; top: 50%; transform: translateY(-50%); z-index: 35; display: none; flex-direction: column; gap: 12px; }
+  .rail a { display: block; width: 9px; height: 9px; border: 1.5px solid var(--faint); transform: rotate(45deg); transition: transform .25s, background .25s; }
+  .rail a.on { background: var(--rose); border-color: var(--rose); transform: rotate(45deg) scale(1.35); }
+  @media (max-width: 1180px) { .rail { display: flex; } }
+
+  .cover { display: none; }
+  .intro .cover { position: fixed; inset: 0; z-index: 100; display: grid; grid-template-columns: 1fr 1fr; pointer-events: none; }
+  .cover i { background: #b99a6b radial-gradient(rgba(0,0,0,.06) 1px, transparent 1.3px) 0 0 / 5px 5px; transition: transform 1s cubic-bezier(.7,0,.2,1) .45s; }
+  .cover i:first-child { transform-origin: 0 50%; box-shadow: inset -18px 0 24px -16px rgba(0,0,0,.45); }
+  .cover i:last-child { transform-origin: 100% 50%; }
+  .cover p { position: absolute; inset: 0; margin: 0; display: grid; place-content: center; text-align: center; color: #3b2c16; font: 500 clamp(30px, 5vw, 54px)/1.1 var(--serif); transition: opacity .3s .25s; }
+  .cover p small { font: 22px var(--hand); margin-top: 8px; }
+  .opened .cover i:first-child { transform: perspective(1600px) rotateY(-100deg); }
+  .opened .cover i:last-child { transform: perspective(1600px) rotateY(100deg); }
+  .opened .cover p { opacity: 0; }
+  .intro .drop { opacity: 0; }
+  .opened .drop { animation: nb-drop .75s cubic-bezier(.2,.8,.25,1.15) both; animation-delay: calc(1.05s + var(--d, 0s)); }
+  @keyframes nb-drop { from { opacity: 0; translate: 0 -38px; } to { opacity: 1; translate: 0 0; } }
+
+  .js-rv .page { opacity: 0; translate: 0 44px; transition: opacity .8s ease, translate .8s cubic-bezier(.2,.7,.2,1); }
+  .js-rv .page.in { opacity: 1; translate: 0 0; }
+  body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: #0c0a07; opacity: 0; transition: opacity .9s ease; pointer-events: none; }
+  body.lamp::before { opacity: .62; }
+  :root[data-theme="dark"] body.lamp::before { opacity: .5; }
+
+  /* §3: chồng thẻ câu hỏi đứng yên, cuộn tới đâu lật tới đó */
+  .qflip { position: relative; height: calc(var(--n) * 70vh + 40vh); margin-bottom: 30px; }
+  .qstick { position: sticky; top: 64px; height: calc(100vh - 90px); min-height: 460px; display: grid; grid-template-columns: .85fr 1.15fr; gap: 30px; align-items: center; }
+  .qside .qn { font: 500 66px/1 var(--serif); color: var(--rose); }
+  .qside .qn small { font-size: 22px; color: var(--faint); }
+  .qside p { margin: 10px 0 0; font: 21px/1.3 var(--hand); color: var(--soft); }
+  .qside .qdots { display: flex; gap: 8px; margin-top: 16px; }
+  .qside .qdots i { width: 9px; height: 9px; border: 1.5px solid var(--rose); transform: rotate(45deg); }
+  .qside .qdots i.on { background: var(--rose); }
+  .qdeck { position: relative; height: 430px; }
+  .qcard { position: absolute; left: 0; right: 0; top: 10px; margin: 0 auto; width: min(350px, 100%); background: var(--card); padding: 14px 14px 20px; box-shadow: var(--shadow);
+           transform: rotate(-1deg); transform-origin: 50% 115%; transition: transform .7s cubic-bezier(.6,0,.2,1), opacity .5s ease; }
+  .qcard .tape { top: -12px; left: 50%; margin-left: -43px; transform: rotate(-3deg); }
+  .qcard img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: top; }
+  .qcard b { display: block; margin: 12px 0 4px; font: 600 12px var(--mono); color: var(--rose); }
+  .qcard p { margin: 0; font: 23px/1.28 var(--hand); color: #2a2720; }
+  :root[data-theme="dark"] .qcard p { color: var(--ink); }
+  .qcard.gone { transform: translate(-72%, -40px) rotate(-16deg); opacity: 0; pointer-events: none; }
+  .qcard.wait { transform: translateY(calc(var(--k) * 12px)) rotate(calc(var(--k) * 1.8deg - 1deg)) scale(calc(1 - var(--k) * .03)); }
+  @media (max-width: 900px) {
+    .qflip { height: calc(var(--n) * 65vh + 40vh); }
+    .qstick { grid-template-columns: 1fr; gap: 6px; top: 58px; height: calc(100vh - 76px); min-height: 0; align-content: center; }
+    .qside .qn { font-size: 40px; } .qside p { font-size: 18px; margin-top: 4px; } .qside .qdots { margin-top: 8px; }
+    .qdeck { height: 380px; } .qcard p { font-size: 20px; }
+  }
+
+  /* §5: thẻ sưu tập ở đầu mỗi thư mục */
+  .tcard { position: relative; height: 350px; margin: 2px 2px 22px; perspective: 1000px; cursor: pointer; }
+  .tcard .tin { position: relative; height: 100%; transform-style: preserve-3d; transition: transform .65s cubic-bezier(.3,.7,.2,1);
+                transform: rotate(.8deg) rotateX(var(--rx, 0deg)) rotateY(calc(var(--ry, 0deg) + var(--fl, 0deg))); }
+  .tcard.tilt .tin { transition: transform .12s ease-out; }
+  .tcard.flipped .tin { --fl: 180deg; }
+  .tface { position: absolute; inset: 0; -webkit-backface-visibility: hidden; backface-visibility: hidden; background: var(--card); box-shadow: var(--shadow); padding: 18px 16px 14px;
+           display: flex; flex-direction: column; align-items: center; text-align: center; outline: 1px solid var(--rule); outline-offset: -8px; }
+  .tface::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .3s;
+                  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 0%), rgba(255,255,255,.5), transparent 46%); }
+  .tcard.tilt .tface::after { opacity: 1; }
+  :root[data-theme="dark"] .tface::after { background: radial-gradient(circle at var(--gx, 50%) var(--gy, 0%), rgba(255,255,255,.12), transparent 46%); }
+  .tface .tape { top: -12px; left: 50%; margin-left: -43px; transform: rotate(2deg); }
+  .tback { transform: rotateY(180deg); align-items: stretch; text-align: left; }
+  .ttop { width: 100%; display: flex; justify-content: space-between; padding: 0 6px; font: 12px var(--mono); color: var(--faint); }
+  .tmed { width: 132px; height: 132px; flex: none; margin: 16px 0 12px; border-radius: 50%; overflow: hidden; border: 4px solid #fffefb; box-shadow: 0 0 0 1.5px var(--rose), 0 8px 16px -10px rgba(0,0,0,.6); }
+  .tmed img { width: 100%; height: 100%; object-fit: cover; }
+  .folder .tcard h3 { margin: 0 0 4px; font-size: 21px; line-height: 1.22; }
+  .ttag { font: 19px/1.2 var(--hand); color: var(--rose); }
+  .thint { margin-top: auto; padding-top: 8px; font: 12px var(--mono); color: var(--faint); }
+  .tback ol { list-style: none; margin: 10px 6px 0; padding: 0; font-size: 15px; line-height: 1.35; overflow: auto; }
+  .tback li { display: grid; grid-template-columns: 1.7em 1fr; padding: 5px 0; border-bottom: 1px dotted var(--rule); }
+  .tback li b { font: 400 12px/1.9 var(--mono); color: var(--rose); }
+  .tplay { position: relative; align-self: flex-start; margin: 12px 6px 0; padding: 0 0 0 16px; background: none; border: 0; cursor: pointer; color: var(--blue); text-decoration: underline; text-underline-offset: 3px; font-size: 15px; }
+  .tplay::before { content: ""; position: absolute; left: 0; top: 50%; margin-top: -6px; border-style: solid; border-width: 6px 0 6px 10px; border-color: transparent transparent transparent var(--rose); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .intro .cover { display: none; } .intro .drop { opacity: 1; animation: none; }
+    .js-rv .page { opacity: 1; translate: none; }
+    .qflip { height: auto; } .qstick { position: static; height: auto; min-height: 0; display: block; }
+    .qside .qn, .qside .qdots, .qside p { display: none; }
+    .qdeck { height: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 24px; }
+    .qcard, .qcard.gone, .qcard.wait { position: relative; top: 0; transform: none; opacity: 1; pointer-events: auto; }
+    .tcard .tin { transform: rotate(.8deg) rotateY(var(--fl, 0deg)); }
+  }
+
   @media (max-width: 1180px) { .tabs { display: none; } }
   @media (max-width: 900px) {
     .page { margin: 40px 14px; padding: 40px 26px 44px 52px; }
@@ -379,6 +474,11 @@
 </style>
 </head>
 <body>
+<script>/* chọn chuyển động trước khi trang hiện, để không nhấp nháy */
+try { if (!matchMedia("(prefers-reduced-motion: reduce)").matches) { document.documentElement.classList.add("js-rv"); if (!sessionStorage.getItem("nb-opened")) document.documentElement.classList.add("intro"); } } catch (e) {}
+</script>
+<div class="cover" aria-hidden="true"><i></i><i></i><p>Nguyễn Quốc Anh Cường<small>sổ tay nghiên cứu · 2022 →</small></p></div>
+<div class="progress" id="progress" aria-hidden="true"></div>
 <nav class="top"><div class="in">
   <a class="who" href="#top">Nguyễn Quốc Anh Cường <i data-t="navNotebook"></i></a>
   <button class="textbtn" id="langBtn"></button>
@@ -386,21 +486,22 @@
   <a href="cv/" data-t="navCV"></a>
 </div></nav>
 <div class="tabs" id="tabs"></div>
+<nav class="rail" id="rail" aria-hidden="true"></nav>
 
 <header class="spread" id="top">
   <div>
-    <figure class="polaroid"><span class="tape"></span><img src="img/portrait.jpg" width="666" height="1000" alt=""><figcaption id="portraitCap"></figcaption></figure>
-    <div class="stamp" id="stamp"></div>
-    <div class="now-card"><b data-t="nowLabel"></b><p data-t="status"></p></div>
+    <figure class="polaroid drop" style="--d:.1s"><span class="tape"></span><img src="img/portrait.jpg" width="666" height="1000" alt=""><figcaption id="portraitCap"></figcaption></figure>
+    <div class="stamp drop" id="stamp" style="--d:.55s"></div>
+    <div class="now-card drop" style="--d:.45s"><b data-t="nowLabel"></b><p data-t="status"></p></div>
   </div>
   <span class="gutter" aria-hidden="true"></span>
   <div>
-    <p class="eyebrow" data-t="eyebrow"></p>
-    <h1 id="name"></h1>
-    <p class="role" data-t="roles"></p>
-    <p class="lead" data-t="lead"></p>
+    <p class="eyebrow drop" data-t="eyebrow" style="--d:.2s"></p>
+    <h1 id="name" class="drop" style="--d:.28s"></h1>
+    <p class="role drop" data-t="roles" style="--d:.36s"></p>
+    <p class="lead drop" data-t="lead" style="--d:.42s"></p>
     <div class="notes" id="notes"></div>
-    <p class="head-links"><a href="cv/" data-t="readCV"></a> · <a href="#contact" data-t="navContact"></a></p>
+    <p class="head-links drop" style="--d:.95s"><a href="cv/" data-t="readCV"></a> · <a href="#contact" data-t="navContact"></a></p>
   </div>
 </header>
 
@@ -425,6 +526,8 @@ const ME = {
   hello: ["Xin chào, mình là", "Hi, I'm"],
   lead: ["Mình đi từ bàn thí nghiệm đến bộ não: tìm hiểu cách tế bào “nói chuyện” với nhau, rồi dạy lại điều mình học và tự làm công cụ để học nhanh hơn.",
          "From the lab bench to the brain: I study how cells talk to each other, teach what I learn, and build small tools to learn faster."],
+  // Ảnh cho từng thẻ câu hỏi ở §3 (cùng thứ tự với interests)
+  interestPics: ["media/video-gutbrain-l3-cover-sm.jpg", "media/video-gutbrain-l1-cover-sm.jpg", "media/video-network-l1-cover-sm.jpg", "img/brochure-2026-nutrition-cover-sm.jpg"],
   interests: [
     ["Bệnh ở não bắt đầu từ đâu: viêm thần kinh trong bệnh tâm thần và thoái hoá thần kinh", "Where brain disease begins: neuroinflammation in psychiatric and neurodegenerative conditions"],
     ["Serotonin & trục ruột–não", "Serotonin & the gut–brain axis"],
@@ -855,7 +958,8 @@ const UI = {
   nowTag: ["đang làm", "now"],
   rolesTitle: ["ba việc mình làm", "three things I do"], storyTitle: ["mình đến đây thế nào", "how I got here"], goalTitle: ["mục tiêu dài hạn", "long-term goal"],
   factsTitle: ["thông tin nhanh", "at a glance"],
-  studiesTitle: ["nghiên cứu đang tham gia", "ongoing studies"], qLabel: ["câu hỏi", "question"],
+  studiesTitle: ["nghiên cứu đang tham gia", "ongoing studies"], qLabel: ["câu hỏi", "question"], qTitle: ["câu hỏi mình đang đuổi theo", "the questions I'm chasing"], qHint: ["cuộn tiếp để lật từng câu hỏi", "keep scrolling to turn each question"],
+  flipCard: ["bấm để lật thẻ", "flip the card"], flipBack: ["bấm để lật lại", "flip back"], lessonsWord: ["bài", "lessons"], partsWord: ["phần", "parts"], watchVideo: ["xem video", "watch video"],
   alongsideTitle: ["song song với đó", "alongside"],
   kVisual: ["tương tác", "interactive"], kSlides: ["slides", "slides"], kCheat: ["cheat sheet", "cheat sheets"], kVideo: ["video", "video"], kSheets: ["phiếu bài tập", "worksheets"],
   openVisual: ["mở visual", "open visual"], none: ["chưa có", "not yet"],
@@ -1084,6 +1188,19 @@ function paintGitHub() {
 }
 
 /* ---- Nội dung từng trang ---- */
+// Thẻ sưu tập: mặt trước ảnh tròn + tên chủ đề, mặt sau là các phần (hoặc các bài) và nút xem video
+const topicCard = (w) => {
+  const [name, tag] = t(w.title).split(/:\s*/), n = w.lessons.length;
+  const l = w.lessons.find((x) => x.n === (w.cover || 1)) || w.lessons[0];
+  const list = w.parts ? w.parts.map((p, i) => `<li><b>${"ABCDEFGH"[i]}</b>${t(p.title)}</li>`) : w.lessons.slice(0, 6).map((x) => `<li><b>${x.n}</b>${t(x.title)}</li>`);
+  return `<div class="tcard" tabindex="0" role="button" aria-label="${esc(name)} · ${t(UI.flipCard)}"><div class="tin">
+    <div class="tface"><span class="tape"></span><div class="ttop"><span>${t(w.who)}</span><span>${n} ${t(UI.lessonsWord)}</span></div>
+      <div class="tmed"><img src="${esc(l.video.replace(".mp4", "-cover-sm.jpg"))}" width="400" height="225" loading="lazy" alt=""></div>
+      <h3>${name}</h3>${tag ? `<div class="ttag">${tag}</div>` : ""}<div class="thint">${t(UI.flipCard)}</div></div>
+    <div class="tface tback"><div class="ttop"><span>${w.parts ? `${w.parts.length} ${t(UI.partsWord)}` : `${n} ${t(UI.lessonsWord)}`}</span><span>${name}</span></div><ol>${list.join("")}</ol>
+      ${l.video ? `<button class="tplay" data-video="${esc(l.video)}" data-poster="${esc(l.video.replace(".mp4", "-cover.jpg"))}">${t(UI.watchVideo)} · ${t(UI.lessonN)} ${l.n}</button>` : ""}<div class="thint">${t(UI.flipBack)}</div></div>
+  </div></div>`;
+};
 const folderCover = (w) => { const l = w.lessons.find((x) => x.n === w.cover); if (!l || !l.video) return "";
   return `<figure class="fcover"><span class="tape"></span><button class="vthumb" data-video="${esc(l.video)}" data-poster="${esc(l.video.replace(".mp4", "-cover.jpg"))}" aria-label="${t(UI.videoLink)} · ${t(UI.lessonN)} ${l.n}"><img src="${esc(l.video.replace(".mp4", "-cover.jpg"))}" width="1280" height="720" loading="lazy" alt=""></button><figcaption>Video ${t(UI.lessonN)} ${l.n} · ${t(l.title)}</figcaption></figure>`; };
 const lessonLi = (l) => `<li${l.video ? ' class="th"' : ""}>${l.video ? `<button class="vthumb" data-video="${esc(l.video)}" data-poster="${esc(l.video.replace(".mp4", "-cover.jpg"))}" aria-label="${t(UI.videoLink)} · ${t(UI.lessonN)} ${l.n}"><img src="${esc(l.video.replace(".mp4", "-cover-sm.jpg"))}" width="400" height="225" loading="lazy" alt=""></button>` : ""}<span class="ln">${t(UI.lessonN)} ${l.n}</span><span class="lt">${t(l.title)}</span>
@@ -1100,10 +1217,13 @@ function chapterBody(id) {
         </div></div>
       <blockquote class="goal"><p>${t(ME.goal)}</p><cite>— ${t(UI.goalTitle)}</cite></blockquote>`;
     case "journey": return journeyHTML();
-    case "research": return `<div class="qs">${ME.interests.map((x, i) => `<div class="q"><b>${t(UI.qLabel)} ${i + 1}</b>${t(x)}</div>`).join("")}</div>
+    case "research": return `<div class="qflip" style="--n:${ME.interests.length}"><div class="qstick">
+        <div class="qside"><h3 class="lbl">${t(UI.qTitle)}</h3><div class="qn"><span id="qn">1</span><small> / ${ME.interests.length}</small></div><p>${t(UI.qHint)}</p><div class="qdots">${ME.interests.map(() => "<i></i>").join("")}</div></div>
+        <div class="qdeck">${ME.interests.map((x, i) => `<article class="qcard"><span class="tape"></span><img src="${ME.interestPics[i]}" width="400" height="225" loading="lazy" alt=""><b>${t(UI.qLabel)} ${i + 1}</b><p>${t(x)}</p></article>`).join("")}</div>
+      </div></div>
       <div class="clip"><h3 class="lbl">${t(UI.studiesTitle)}</h3><ul>${ME.studies.map((s) => `<li>${t(s.t)} <span class="at">· ${t(s.at)}</span></li>`).join("")}</ul></div>`;
     case "teach": return tutorHTML();
-    case "learn": return `<div class="folders">${ME.learn.map((w) => `<article class="folder" data-tab="${t(w.who)}"><h3>${t(w.title)}</h3><p>${t(w.text)}</p>${folderCover(w)}
+    case "learn": return `<div class="folders">${ME.learn.map((w) => `<article class="folder" data-tab="${t(w.who)}">${topicCard(w)}<p>${t(w.text)}</p>
         <div class="sheet">${w.parts ? w.parts.map((p, pi) => `<details class="part"><summary><span class="ln">${t(UI.partN)} ${"ABCDEFGH"[pi]}</span>${t(p.title)} <span class="pc">· ${t(UI.lessonsN)} ${p.from}–${p.to}</span></summary><ol class="lessons">${w.lessons.filter((l) => l.n >= p.from && l.n <= p.to).map(lessonLi).join("")}</ol></details>`).join("") : `<ol class="lessons">${w.lessons.map(lessonLi).join("")}</ol>`}</div></article>`).join("")}</div>
       <p class="note" style="margin-top:26px">${t(UI.privateNote)}</p>`;
     case "code": return codeHTML();
@@ -1127,7 +1247,8 @@ function render() {
   $("#portraitCap").textContent = UI.portraitCap[L()];
   $("#stamp").innerHTML = UI.stamp[L()];
   document.querySelector(".polaroid img").alt = ME.name[L()];
-  $("#notes").innerHTML = UI.notes.map((n) => `<a class="sticky" href="${n.href}">${t(n.t)}<small>${t(n.s)}</small></a>`).join("");
+  $("#notes").innerHTML = UI.notes.map((n, i) => `<a class="sticky drop" style="--d:${.6 + i * .1}s" href="${n.href}">${t(n.t)}<small>${t(n.s)}</small></a>`).join("");
+  $("#rail").innerHTML = CHAPTERS.map((c) => `<a href="#${c.id}" data-id="${c.id}" tabindex="-1"></a>`).join("");
   $("#tabs").innerHTML = CHAPTERS.map((c, i) => `<a href="#${c.id}" data-id="${c.id}"><b>§${i + 1}</b>${t(c.tab)}</a>`).join("");
   $("#langBtn").textContent = UI.langTo[L()];
   $("#themeBtn").textContent = UI.themeTo[theme][L()];
@@ -1137,6 +1258,7 @@ function render() {
       ${chapterBody(c.id)}
     </section>`).join("");
   watchTabs();
+  watchMotion();
 }
 
 // Thẻ chia mục: đánh dấu trang đang đọc
@@ -1144,9 +1266,56 @@ let tabObs;
 function watchTabs() {
   tabObs?.disconnect();
   tabObs = new IntersectionObserver((es) => es.forEach((e) => {
-    if (e.isIntersecting) document.querySelectorAll("#tabs a").forEach((a) => a.classList.toggle("on", a.dataset.id === e.target.id));
+    if (e.isIntersecting) document.querySelectorAll("#tabs a, #rail a").forEach((a) => a.classList.toggle("on", a.dataset.id === e.target.id));
   }), { rootMargin: "-45% 0px -50% 0px" });
   document.querySelectorAll("section.page").forEach((s) => tabObs.observe(s));
+}
+
+// ---- Chuyển động ----
+// Trang hiện dần khi cuộn tới; mặt bàn tối lại khi đọc §4 Dạy học
+let rvObs, lampObs;
+function watchMotion() {
+  rvObs?.disconnect(); lampObs?.disconnect();
+  rvObs = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); rvObs.unobserve(e.target); } }), { rootMargin: "0px 0px -10% 0px" });
+  document.querySelectorAll("section.page").forEach((s) => rvObs.observe(s));
+  lampObs = new IntersectionObserver((es) => es.forEach((e) => document.body.classList.toggle("lamp", e.isIntersecting)), { rootMargin: "-35% 0px -35% 0px" });
+  if ($("#teach")) lampObs.observe($("#teach"));
+  onScroll();
+}
+// Thanh tiến độ và chồng thẻ câu hỏi đi theo vị trí cuộn
+let ticking = false;
+function onScroll() {
+  ticking = false;
+  const h = document.documentElement;
+  $("#progress").style.setProperty("--p", Math.min(1, h.scrollTop / Math.max(1, h.scrollHeight - innerHeight)));
+  const box = document.querySelector(".qflip"); if (!box) return;
+  const cards = box.querySelectorAll(".qcard"), span = Math.max(1, box.offsetHeight - (innerHeight - 90));
+  const k = Math.min(cards.length - 1, Math.max(0, Math.floor((-box.getBoundingClientRect().top + 64) / span * cards.length)));
+  cards.forEach((c, i) => { c.classList.toggle("gone", i < k); c.classList.toggle("wait", i > k); c.style.setProperty("--k", i - k); c.style.zIndex = cards.length - i; });
+  box.querySelectorAll(".qdots i").forEach((d, i) => d.classList.toggle("on", i === k));
+  $("#qn").textContent = k + 1;
+}
+addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+addEventListener("resize", onScroll);
+// Thẻ sưu tập: nghiêng theo chuột (chỉ chuột), bấm hoặc Enter để lật
+document.addEventListener("pointermove", (e) => {
+  const c = e.target.closest?.(".tcard"); if (!c || e.pointerType !== "mouse" || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const b = c.getBoundingClientRect(), x = (e.clientX - b.left) / b.width, y = (e.clientY - b.top) / b.height;
+  c.classList.add("tilt"); c.style.setProperty("--ry", (x - .5) * 16 + "deg"); c.style.setProperty("--rx", (.5 - y) * 12 + "deg");
+  c.style.setProperty("--gx", x * 100 + "%"); c.style.setProperty("--gy", y * 100 + "%");
+});
+document.addEventListener("pointerout", (e) => {
+  const c = e.target.closest?.(".tcard"); if (!c || c.contains(e.relatedTarget)) return;
+  c.classList.remove("tilt"); c.style.setProperty("--rx", "0deg"); c.style.setProperty("--ry", "0deg");
+});
+document.addEventListener("keydown", (e) => {
+  if ((e.key === "Enter" || e.key === " ") && e.target.classList?.contains("tcard")) { e.preventDefault(); e.target.classList.toggle("flipped"); }
+});
+// Mở đầu: bìa sổ mở, các mảnh giấy rơi vào chỗ; chỉ chạy lần đầu trong phiên
+function openCover() {
+  const root = document.documentElement; if (!root.classList.contains("intro")) return;
+  requestAnimationFrame(() => root.classList.add("opened"));
+  setTimeout(() => { root.classList.remove("intro", "opened"); try { sessionStorage.setItem("nb-opened", "1"); } catch (e) {} }, 2900);
 }
 
 // Mọi cú bấm gắn một lần ở document, vì nội dung được vẽ lại khi đổi ngôn ngữ
@@ -1161,6 +1330,7 @@ document.addEventListener("click", (e) => {
   if (q("[data-gclose]") || e.target === $("#galDlg")) return $("#galDlg").close();
   if (q("[data-kopen]")) return openK(+q("[data-kopen]").dataset.kopen);
   if (q("[data-kclose]") || e.target === $("#kDlg")) return $("#kDlg").close();
+  if (q(".tcard") && !q("[data-video]")) { const c = q(".tcard"); c.classList.remove("tilt"); c.classList.toggle("flipped"); return; }
   const vid = q("[data-video]");
   if (vid) { const v = $("#vidPlayer"); v.src = vid.dataset.video; v.poster = vid.dataset.poster; $("#vidDlg").showModal(); v.play().catch(() => {}); return; }
   const zoom = q("[data-zoom]");
@@ -1184,6 +1354,7 @@ $("#langBtn").onclick = () => { lang = lang === "vi" ? "en" : "vi"; store.set("p
 $("#themeBtn").onclick = () => { theme = theme === "dark" ? "light" : "dark"; store.set("portfolio-theme", theme); applyTheme(); $("#themeBtn").textContent = UI.themeTo[theme][L()]; };
 
 render();
+openCover();
 loadGitHub();
 </script>
 </body>
