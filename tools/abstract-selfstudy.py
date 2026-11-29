@@ -96,6 +96,39 @@ def masld():
     svg("".join(b), "abstract-selfstudy-masld.svg", "Gan và não nối nhau bằng các sợi tín hiệu viêm")
 
 
+# 1b) Trục ruột–não (dự án tự học 16 tuần): ruột cuộn dưới, nếp não trên, sợi tín hiệu ở giữa
+def gutbrain():
+    r = random.Random(11); b = []
+    cx, cy = 840, 255
+    b.append(f'<path d="{gyri(cx, cy, 205, r, amp=.05)}" fill="{BLUE}" opacity=".06"/>')
+    for i in range(8):
+        b.append(f'<path d="{gyri(cx + r.uniform(-6, 6), cy + r.uniform(-4, 4), 205 - i * 24, r, amp=.05 + i * .012)}" fill="none" stroke="{BLUE}" stroke-width="{2.3 - i * .14:.2f}" opacity="{.8 - i * .06:.2f}"/>')
+    # ruột: ống cuộn vòng (trochoid)
+    pts = []
+    for i in range(420):
+        t = i / 419 * 2 * math.pi
+        x = 330 + 190 * math.cos(t) + 46 * math.cos(9 * t)
+        y = 520 + 120 * math.sin(t) + 40 * math.sin(9 * t)
+        pts.append((x, y))
+    d = smooth(pts[::3], True)
+    b.append(f'<path d="{d}" fill="none" stroke="{ROSE}" stroke-width="26" opacity=".14" stroke-linejoin="round"/>')
+    b.append(f'<path d="{d}" fill="none" stroke="{ROSE}" stroke-width="2" opacity=".85" stroke-linejoin="round"/>')
+    # sợi tín hiệu ruột -> não
+    for i in range(18):
+        a0 = r.uniform(-1.2, .4); x0, y0 = 330 + 230 * math.cos(a0), 520 + 150 * math.sin(a0)
+        a1 = r.uniform(1.9, 3.3); x1, y1 = cx + 230 * math.cos(a1), cy + 150 * math.sin(a1)
+        mx, my = (x0 + x1) / 2 + r.uniform(-60, 90), (y0 + y1) / 2 + r.uniform(-40, 60)
+        b.append(f'<path d="M{x0:.0f},{y0:.0f} Q{mx:.0f},{my:.0f} {x1:.0f},{y1:.0f}" fill="none" stroke="{BLUE}" stroke-width="1.1" opacity=".4"/>')
+        for j in range(r.randint(1, 4)):
+            t = r.uniform(.1, .9); u = 1 - t
+            px = u*u*x0 + 2*u*t*mx + t*t*x1; py = u*u*y0 + 2*u*t*my + t*t*y1
+            rr = r.choice([3, 3.5, 4.5, 7])
+            if rr == 7:
+                b.append(f'<circle cx="{px:.0f}" cy="{py:.0f}" r="17" fill="{ROSE}" opacity=".13"/>')
+            b.append(f'<circle cx="{px:.0f}" cy="{py:.0f}" r="{rr}" fill="{ROSE}" opacity=".85"/>')
+    svg("".join(b), "abstract-selfstudy-gutbrain.svg", "Ruột và não nối nhau bằng các sợi tín hiệu viêm")
+
+
 # 2) Network Spreading: mạng nút, màu hồng lan từ một nút gốc
 def network():
     r = random.Random(5); b = []
@@ -201,4 +234,4 @@ def wine():
     svg("".join(b), "abstract-selfstudy-wine.svg", "Vết vòng ly rượu và đường xoáy hương")
 
 
-masld(); network(); dairy(); wine()
+masld(); gutbrain(); network(); dairy(); wine()
