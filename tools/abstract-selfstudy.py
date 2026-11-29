@@ -45,7 +45,7 @@ def svg(body, name, title):
     print(name, len(s))
 
 
-# 1) Trục ruột–não: ruột cuộn dưới, nếp não trên, sợi tín hiệu và chấm viêm ở giữa
+# 1) Viêm từ gan tới não (dự án MASLD – đột quỵ): lá gan dưới trái, nếp não trên phải, sợi tín hiệu viêm ở giữa
 def gyri(cx, cy, r, rnd, k=120, rx=1.3, ry=.8, amp=.07):
     ph = [rnd.random() * 6.28 for _ in range(4)]
     pts = []
@@ -55,25 +55,34 @@ def gyri(cx, cy, r, rnd, k=120, rx=1.3, ry=.8, amp=.07):
         pts.append((cx + math.cos(a) * r * n * rx, cy + math.sin(a) * r * n * ry))
     return smooth(pts, True)
 
-def gutbrain():
+LIVER = [(120, 520), (150, 450), (230, 410), (340, 400), (450, 415), (560, 440), (620, 470), (600, 500),
+         (520, 530), (420, 575), (320, 620), (230, 640), (160, 615), (125, 570)]
+
+def scaled(pts, k):
+    cx = sum(p[0] for p in pts) / len(pts); cy = sum(p[1] for p in pts) / len(pts)
+    return [(cx + (x - cx) * k, cy + (y - cy) * k) for x, y in pts]
+
+def masld():
     r = random.Random(11); b = []
-    cx, cy = 840, 255
+    cx, cy = 860, 250
     b.append(f'<path d="{gyri(cx, cy, 205, r, amp=.05)}" fill="{BLUE}" opacity=".06"/>')
     for i in range(8):
         b.append(f'<path d="{gyri(cx + r.uniform(-6, 6), cy + r.uniform(-4, 4), 205 - i * 24, r, amp=.05 + i * .012)}" fill="none" stroke="{BLUE}" stroke-width="{2.3 - i * .14:.2f}" opacity="{.8 - i * .06:.2f}"/>')
-    # ruột: ống cuộn vòng (trochoid)
-    pts = []
-    for i in range(420):
-        t = i / 419 * 2 * math.pi
-        x = 330 + 190 * math.cos(t) + 46 * math.cos(9 * t)
-        y = 520 + 120 * math.sin(t) + 40 * math.sin(9 * t)
-        pts.append((x, y))
-    d = smooth(pts[::3], True)
-    b.append(f'<path d="{d}" fill="none" stroke="{ROSE}" stroke-width="26" opacity=".14" stroke-linejoin="round"/>')
-    b.append(f'<path d="{d}" fill="none" stroke="{ROSE}" stroke-width="2" opacity=".85" stroke-linejoin="round"/>')
-    # sợi tín hiệu ruột -> não
+    # lá gan: nền hồng nhạt, các đường viền thu nhỏ dần về tâm
+    b.append(f'<path d="{smooth(LIVER, True)}" fill="{ROSE}" opacity=".12"/>')
+    for i, k in enumerate([1, .86, .72, .58, .44, .3]):
+        b.append(f'<path d="{smooth(scaled(LIVER, k), True)}" fill="none" stroke="{ROSE}" stroke-width="{2.2 - i * .25:.2f}" opacity="{.85 - i * .1:.2f}"/>')
+    # nhánh mạch máu trong gan
+    def branch(x, y, ang, ln, depth):
+        if depth == 0 or ln < 12: return
+        x2, y2 = x + math.cos(ang) * ln, y + math.sin(ang) * ln
+        b.append(f'<line x1="{x:.0f}" y1="{y:.0f}" x2="{x2:.0f}" y2="{y2:.0f}" stroke="{BLUE}" stroke-width="{depth * .45:.1f}" opacity=".45" stroke-linecap="round"/>')
+        for d in (-.5, .45):
+            branch(x2, y2, ang + d + r.uniform(-.15, .15), ln * .68, depth - 1)
+    branch(330, 600, -1.75, 70, 5)
+    # sợi tín hiệu viêm gan -> não
     for i in range(18):
-        a0 = r.uniform(-1.2, .4); x0, y0 = 330 + 230 * math.cos(a0), 520 + 150 * math.sin(a0)
+        x0, y0 = r.uniform(380, 590), r.uniform(420, 500)
         a1 = r.uniform(1.9, 3.3); x1, y1 = cx + 230 * math.cos(a1), cy + 150 * math.sin(a1)
         mx, my = (x0 + x1) / 2 + r.uniform(-60, 90), (y0 + y1) / 2 + r.uniform(-40, 60)
         b.append(f'<path d="M{x0:.0f},{y0:.0f} Q{mx:.0f},{my:.0f} {x1:.0f},{y1:.0f}" fill="none" stroke="{BLUE}" stroke-width="1.1" opacity=".4"/>')
@@ -84,7 +93,7 @@ def gutbrain():
             if rr == 7:
                 b.append(f'<circle cx="{px:.0f}" cy="{py:.0f}" r="17" fill="{ROSE}" opacity=".13"/>')
             b.append(f'<circle cx="{px:.0f}" cy="{py:.0f}" r="{rr}" fill="{ROSE}" opacity=".85"/>')
-    svg("".join(b), "abstract-selfstudy-gutbrain.svg", "Ruột và não nối nhau bằng các sợi tín hiệu viêm")
+    svg("".join(b), "abstract-selfstudy-masld.svg", "Gan và não nối nhau bằng các sợi tín hiệu viêm")
 
 
 # 2) Network Spreading: mạng nút, màu hồng lan từ một nút gốc
@@ -192,4 +201,4 @@ def wine():
     svg("".join(b), "abstract-selfstudy-wine.svg", "Vết vòng ly rượu và đường xoáy hương")
 
 
-gutbrain(); network(); dairy(); wine()
+masld(); network(); dairy(); wine()
