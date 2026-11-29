@@ -189,23 +189,29 @@
   .clip::before { content: ""; position: absolute; top: -16px; left: 50%; width: 120px; height: 26px; margin-left: -60px; background: linear-gradient(#a7a39a, #77736b); border-radius: 6px 6px 3px 3px; }
   .clip ul { margin: 0; padding-left: 1.1em; } .clip li { margin-bottom: 6px; } .clip li::marker { content: "☐  "; color: var(--faint); } .clip li .at { font-size: .88em; color: var(--soft); white-space: nowrap; }
 
-  /* ---- 4. dạy học: 13 thẻ học ---- */
-  .tally { font: 20px var(--hand); color: var(--soft); margin: -10px 0 22px; }
-  .kgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 18px; }
-  .kc { position: relative; text-align: left; background: var(--card); border: 0; padding: 14px 14px 16px; box-shadow: var(--shadow); cursor: pointer; min-height: 150px;
-        display: flex; flex-direction: column; transition: transform .2s ease; }
-  .kc:nth-child(3n+1) { transform: rotate(-1deg); } .kc:nth-child(3n+2) { transform: rotate(.8deg); }
-  .kc:hover { transform: rotate(0) translateY(-5px); }
-  .kc .kn { font: 500 34px/1 var(--serif); color: var(--rose); }
-  .kc .kt { margin-top: 8px; font-size: 15.5px; line-height: 1.35; flex: 1; }
-  .kc .km { margin-top: 10px; font: 11px var(--mono); color: var(--faint); letter-spacing: .02em; }
-  .kc::after { content: ""; position: absolute; top: 0; right: 0; border-width: 0 16px 16px 0; border-style: solid; border-color: var(--paper) var(--paper) var(--rule) var(--rule); }
-  #kDlg { width: min(720px, 94vw); }
-  dl.kfiles { display: grid; grid-template-columns: 8em 1fr; gap: 8px 14px; margin: 14px 0 0; font-size: 16px; }
-  dl.kfiles dt { font: 18px var(--hand); color: var(--soft); }
-  dl.kfiles dd { margin: 0; }
-  dl.kfiles .sep { color: var(--faint); }
-  ol.ab { list-style: none; margin: 0; padding: 0; } ol.ab li { display: grid; grid-template-columns: 3.4em 1fr; } ol.ab b { font: 12px/2 var(--mono); color: var(--faint); font-weight: 400; }
+  /* ---- 4. dạy học: mỗi kì một bản tổng hợp, các chặng nối nhau theo mạch dạy của trường ---- */
+  .term { position: relative; background: var(--card); box-shadow: var(--shadow); padding: 44px 26px 24px; margin-top: 6px;
+          background-image: linear-gradient(var(--rose), var(--rose)); background-size: 100% 1px; background-position: 0 36px; background-repeat: no-repeat; }
+  .term > b.t { position: absolute; top: 8px; left: 26px; font: 21px var(--hand); color: var(--rose); }
+  .term .tape { top: -12px; right: 40px; transform: rotate(-3deg); }
+  .term .sum { margin: 0 0 20px; font-size: 16px; color: var(--soft); max-width: 46em; }
+  .flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; counter-reset: unit; }
+  .unit { position: relative; padding: 14px 14px 16px; font-size: 15px; line-height: 1.45; color: #2a2720; box-shadow: var(--shadow); }
+  :root[data-theme="dark"] .unit { color: var(--ink); }
+  .unit:nth-child(1) { background: var(--note-y); transform: rotate(-.8deg); } .unit:nth-child(2) { background: var(--note-b); transform: rotate(.6deg); }
+  .unit:nth-child(3) { background: var(--note-p); transform: rotate(-.5deg); } .unit:nth-child(4) { background: var(--note-g); transform: rotate(.8deg); }
+  .unit + .unit::before { content: "→"; position: absolute; left: -24px; top: 34px; font: 22px var(--hand); color: var(--rose); }
+  .unit .uk { font: 600 12px var(--mono); color: var(--rose); }
+  .unit h4 { margin: 2px 0 8px; font-size: 18px; font-weight: 600; line-height: 1.25; }
+  .unit ol { list-style: none; margin: 0 0 10px; padding: 0; }
+  .unit ol li { display: grid; grid-template-columns: 2.6em 1fr; } .unit ol b { font: 400 12px/1.9 var(--mono); color: var(--soft); }
+  .unit .mat { margin: 0; padding-top: 8px; border-top: 1px dashed rgba(0,0,0,.2); font-size: 14.5px; }
+  .unit .mat .sep { color: var(--faint); }
+  .unit details { margin-top: 6px; font-size: 14px; }
+  .unit summary { cursor: pointer; font: 17px var(--hand); color: var(--soft); }
+  ol.ab { list-style: none; margin: 4px 0 0; padding: 0; } ol.ab li { display: grid; grid-template-columns: 3.4em 1fr; } ol.ab b { font: 12px/2 var(--mono); color: var(--faint); font-weight: 400; }
+  .term-next { margin-top: 26px; padding: 14px 18px; outline: 2px dashed var(--rule); font: 19px var(--hand); color: var(--faint); }
+  .term-note { margin: 16px 0 0; }
 
   /* ---- 5. tự học: bìa hồ sơ ---- */
   .folders { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; padding-top: 18px; }
@@ -214,6 +220,7 @@
   .folder::before { content: attr(data-tab); position: absolute; top: -26px; left: 0; height: 26px; padding: 4px 16px 0; background: var(--kraft); border-radius: 8px 8px 0 0; font: 16px var(--hand); }
   .folder:nth-child(2) { background: var(--note-g); } .folder:nth-child(2)::before { background: var(--note-g); }
   .folder:nth-child(3) { background: var(--note-p); } .folder:nth-child(3)::before { background: var(--note-p); }
+  .folder:nth-child(4) { background: var(--note-b); } .folder:nth-child(4)::before { background: var(--note-b); }
   .folder h3 { margin: 0 0 6px; font-size: 19px; line-height: 1.3; font-weight: 600; }
   .folder p { margin: 0 0 12px; font-size: 15px; line-height: 1.5; }
   .folder .sheet { background: var(--card); padding: 10px 12px; box-shadow: 0 1px 2px rgba(0,0,0,.1); transform: rotate(-.6deg); }
@@ -224,19 +231,11 @@
   ol.lessons .ln { font: 12px/1.9 var(--mono); color: var(--rose); grid-row: span 2; }
   ol.lessons .lt { font-weight: 600; line-height: 1.35; }
   ol.lessons .ll { font-size: 14.5px; }
-  /* Ảnh bìa video: ảnh in nhỏ ở từng bài, ảnh lớn dán băng dính ở đầu thư mục */
-  .vthumb { position: relative; display: block; padding: 0; border: 3px solid #fffefb; background: #fffefb; cursor: pointer; box-shadow: 0 1px 3px rgba(0,0,0,.18); line-height: 0; }
-  .vthumb img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
-  .vthumb::after { content: ""; position: absolute; left: 6px; bottom: 6px; border-style: solid; border-width: 5px 0 5px 8px; border-color: transparent transparent transparent rgba(255,255,255,.92); filter: drop-shadow(0 0 2px rgba(0,0,0,.6)); }
-  .vthumb:hover { box-shadow: 0 0 0 2px var(--rose); }
-  ol.lessons li.th { grid-template-columns: 92px 1fr; gap: 0 10px; align-items: start; }
-  ol.lessons li.th .vthumb { grid-row: span 3; margin-top: 3px; }
-  ol.lessons li.th .ln { grid-row: auto; line-height: 1.4; }
-  .fcover { position: relative; margin: 4px 6px 18px; transform: rotate(.8deg); }
-  .fcover .vthumb { border-width: 6px; box-shadow: var(--shadow); }
-  .fcover .vthumb::after { left: 12px; bottom: 12px; border-width: 8px 0 8px 13px; }
-  .fcover .tape { top: -11px; left: 50%; margin-left: -43px; transform: rotate(-2deg); }
-  .fcover figcaption { font: 12px/1.4 var(--mono); color: inherit; opacity: .75; margin-top: 6px; }
+  /* Tranh trừu tượng đầu mỗi thư mục (vẽ bằng code, img/abstract-selfstudy-*.svg) */
+  .fart { position: relative; margin: 4px 6px 18px; padding: 6px; background: #fffefb; box-shadow: var(--shadow); transform: rotate(.8deg); }
+  .folder:nth-child(even) .fart { transform: rotate(-.8deg); }
+  .fart img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
+  .fart .tape { top: -11px; left: 50%; margin-left: -43px; transform: rotate(-2deg); }
   details.part { border-bottom: 1px dotted var(--rule); }
   details.part:last-child { border-bottom: 0; }
   details.part summary { cursor: pointer; padding: 8px 0; font-weight: 600; line-height: 1.35; }
@@ -362,6 +361,7 @@
     .jc .pin::after, .jc:nth-child(odd) .pin::after, .jc:nth-child(even) .pin::after { left: -31px; right: auto; margin: -5px 0 0; }
     .postcard { grid-template-columns: 1fr; } .postcard .msg { border-right: 0; border-bottom: 1px solid var(--rule); }
     .notes { grid-template-columns: 1fr 1fr 1fr; }
+    .flow { grid-template-columns: 1fr 1fr; } .unit:nth-child(3)::before { content: none; }
   }
   @media (max-width: 560px) {
     body { font-size: 17px; }
@@ -370,10 +370,10 @@
     .page { padding: 34px 18px 38px 40px; } .holes { left: 8px; width: 12px; background-size: 12px 50px; } .margin-line { left: 28px; }
     .notes, .steps, .along { grid-template-columns: 1fr; }
     .qs { grid-template-columns: 1fr; }
+    .flow { grid-template-columns: 1fr; gap: 30px; } .unit + .unit::before, .unit:nth-child(3)::before { content: "↓"; left: 50%; top: -28px; }
     .stamp { width: 92px; height: 92px; font-size: 9px; left: auto; right: 14px; top: 20px; }
     .now-card { width: 74%; right: 14px; }
     .polaroid { width: 72%; padding-bottom: 62px; } .polaroid figcaption { font-size: 17px; }
-    dl.kfiles { grid-template-columns: 1fr; } dl.kfiles dt { margin-top: 6px; }
   }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; } html { scroll-behavior: auto; } }
 </style>
@@ -408,7 +408,6 @@
 <footer data-t="footer"></footer>
 
 <dialog id="galDlg"><div id="galBox"></div></dialog>
-<dialog id="kDlg"><div id="kBox"></div></dialog>
 <dialog id="vidDlg"><video id="vidPlayer" controls playsinline preload="none"></video><button class="icon-btn vid-close" data-vclose aria-label="Close">✕</button></dialog>
 <dialog id="bookDlg"><div id="bookBox"></div></dialog>
 <dialog id="lb"><img id="lbImg" alt=""></dialog>
@@ -587,8 +586,21 @@ const ME = {
   // Phiếu bài tập là bản dịch từ phiếu tiếng Đức của giáo viên, nên chỉ hiện tên, không cho tải.
   tutor: {
     title: ["Gia sư Sinh học lớp 10 · International German School", "Grade 10 Biology tutoring · International German School"],
-    text: ["Bộ tài liệu mình chuẩn bị để kèm một bạn học lớp 10 tại International German School (IGS) môn Sinh học, phần Di truyền. Mình theo đúng 13 stage K trong kế hoạch học của trường, mỗi stage có một visual tương tác để tự bấm thử, kèm slides, cheat sheet, video bài giảng và phiếu bài tập, đều song ngữ.",
-           "Materials I prepared to tutor a Grade 10 student at the International German School (IGS) in Biology, Genetics unit. They follow the school's 13 K stages: every stage has an interactive visual to try out, plus slides, a cheat sheet, a lesson video and worksheets, all bilingual."],
+    // Mỗi kì một bản tổng hợp; các chặng gộp các stage K theo mạch dạy của trường. Sang kì mới thì thêm một phần tử vào terms.
+    terms: [
+      { name: ["Kì 1 · Lớp 10 · Di truyền", "Term 1 · Grade 10 · Genetics"], ks: [1, 13],
+        sum: ["Kì 1 có 13 stage K. Mình gộp thành bốn chặng theo đúng thứ tự dạy ở trường: hiểu nhiễm sắc thể và phân bào trước, rồi tới gen và Mendel, các quy luật di truyền, và cuối cùng là áp dụng vào gia đình.",
+              "Term 1 has 13 K stages. I group them into four units in the order the school teaches: chromosomes and cell division first, then genes and Mendel, the laws of inheritance, and finally applying it to families."],
+        units: [
+          { ks: [1, 4], title: ["Nhiễm sắc thể và phân bào", "Chromosomes and cell division"] },
+          { ks: [5, 7], title: ["Giới tính, gen và Mendel", "Sex, genes and Mendel"] },
+          { ks: [8, 10], title: ["Các quy luật di truyền", "The laws of inheritance"] },
+          { ks: [11, 13], title: ["Di truyền trong gia đình", "Genetics in families"] },
+        ] },
+    ],
+    next: ["Kì 2 · sẽ là một bản tổng hợp mới khi kì học bắt đầu", "Term 2 · a new summary once the term starts"],
+    text: ["Mình kèm một bạn lớp 10 trường International German School (IGS) môn Sinh học, bám theo chương trình của trường. Tài liệu tổng hợp theo kì; mỗi chặng có slides, video, cheat sheet song ngữ, visual tương tác và phiếu bài tập.",
+           "I tutor a Grade 10 student at the International German School (IGS) in Biology, following the school's curriculum. Materials are summarised per term; each unit has slides, a video, bilingual cheat sheets, an interactive visual and worksheets."],
     stages: [
       ["Nhiễm sắc thể, DNA và gen", "Chromosomes, DNA and genes"],
       ["Chu kỳ tế bào và nguyên phân", "The cell cycle and mitosis"],
@@ -680,7 +692,7 @@ const ME = {
       title: ["Trục gan/ruột–não: từ viêm đến bộ não", "The liver/gut–brain axis: from inflammation to the brain"],
       text: ["Tín hiệu viêm từ ruột và gan đi tới não ra sao? Mình học từ miễn dịch bẩm sinh (LPS kích hoạt NF-κB), qua inflammasome NLRP3, đến microglia, astrocyte và hàng rào máu–não, rồi tới viêm sau đột quỵ thiếu máu não.",
              "How do inflammatory signals from the gut and liver reach the brain? I'm working from innate immunity (LPS activating NF-κB), through the NLRP3 inflammasome, to microglia, astrocytes and the blood–brain barrier, and on to inflammation after ischaemic stroke."],
-      cover: 1,
+      art: "img/abstract-selfstudy-gutbrain.svg",
       lessons: [
         { n: 1, title: ["Miễn dịch bẩm sinh: từ LPS tới NF-κB", "Innate immunity: from LPS to NF-κB"], lesson: "https://claude.ai/artifact/QAopkfcpdrVAEqavVu83zi", practice: "https://claude.ai/artifact/PApZ1SzUfNNQTvb6ndqH37", video: "media/video-gutbrain-l1.mp4" },
         { n: 2, title: ["Inflammasome NLRP3", "The NLRP3 inflammasome"], lesson: "https://claude.ai/artifact/6bZNCLacbkeaYy7h49qnhQ", practice: "https://claude.ai/artifact/PntzafLdz15ahauLS1C2BT", video: "media/video-gutbrain-l2.mp4" },
@@ -690,6 +702,7 @@ const ME = {
     { who: ["Tự học", "Self-study"],
       title: ["Network Spreading: protein lan kiểu prion", "Network Spreading: prion-like protein spread"],
       text: ["Protein bệnh lý lan trong não theo mạng kết nối thế nào? Mình học mô hình Network Diffusion và tự chạy thử trên trang thực hành.", "How do pathological proteins spread along brain networks? I studied the Network Diffusion Model and tried it on a practice page."],
+      art: "img/abstract-selfstudy-network.svg",
       lessons: [
         { n: 1, title: ["Protein lan kiểu prion và Network Diffusion Model", "Prion-like spread and the Network Diffusion Model"], lesson: "https://claude.ai/artifact/5znsrfs9yM4Ns2qyuVWB3P", practice: "https://claude.ai/artifact/KUqeE5ghvZVHBpDvLtCCnB", video: "media/video-network-l1.mp4" },
       ] },
@@ -703,7 +716,7 @@ const ME = {
         { from: 17, to: 24, title: ["Vi sinh, trục ruột–não và đọc bằng chứng", "Microbes, the gut–brain axis and reading evidence"] },
         { from: 25, to: 32, title: ["Công thức, bao bì, chất lượng và capstone", "Formulation, packaging, quality and capstone"] },
       ],
-      cover: 1,
+      art: "img/abstract-selfstudy-dairy.svg",
       lessons: [
         { n: 1, title: ["Sữa là gì về mặt sinh học", "What milk is, biologically"], lesson: "https://claude.ai/artifact/NrHjX9prTVpTooQQHUP1M4", practice: "https://claude.ai/artifact/4pT3Xm7NR6n5sPvJWmK9JT", video: "media/video-dairy-l1.mp4" },
         { n: 2, title: ["Hệ keo của sữa", "Milk as a colloid"], lesson: "https://claude.ai/artifact/KLRmiNzsgz5KYDejbHhA3u", practice: "https://claude.ai/artifact/YLWCcQFoqRPyTGkAnpZ6Bj", video: "media/video-dairy-l2.mp4" },
@@ -748,7 +761,7 @@ const ME = {
         { from: 20, to: 25, title: ["Nếm mù, phục vụ, bảo quản và wine list", "Blind tasting, service, storage and the wine list"] },
         { from: 26, to: 29, title: ["Ngoài rượu vang và buổi nếm capstone", "Beyond wine and the capstone tasting"] },
       ],
-      cover: 2,
+      art: "img/abstract-selfstudy-wine.svg",
       lessons: [
         { n: 1, title: ["Nếm rượu có hệ thống", "Tasting systematically"], lesson: "https://claude.ai/artifact/SgEqAYy53jf6DcxbxGJrpj", practice: "https://claude.ai/artifact/4XtMktHJ1egkLEcAu43SGd", video: "media/video-wine-l1.mp4" },
         { n: 2, title: ["Vườn nho", "The vineyard"], lesson: "https://claude.ai/artifact/DdcEciBVCLjm951K1KRvsd", practice: "https://claude.ai/artifact/M5YgDhTPMvruD759pDnaCw", video: "media/video-wine-l2.mp4" },
@@ -846,7 +859,7 @@ const UI = {
   notes: [
     { href: "#research", t: ["Mình đang tìm hiểu gì?", "What am I asking?"], s: ["4 câu hỏi về não, viêm và trục ruột–não", "4 questions on the brain, inflammation and the gut"] },
     { href: "#journey", t: ["Đã làm gì, ở đâu?", "What have I done?"], s: ["9 trang nhật ký, 12 hình đính kèm", "9 log pages, 12 attached figures"] },
-    { href: "#teach", t: ["Dạy Sinh học", "Teaching biology"], s: ["13 thẻ bài, mỗi thẻ có visual tự bấm", "13 lesson cards, each with a hands-on visual"] },
+    { href: "#teach", t: ["Dạy Sinh học", "Teaching biology"], s: ["Kì 1 lớp 10: 4 chặng, 13 K, theo chương trình trường", "Grade 10, term 1: 4 units, 13 K stages, school curriculum"] },
   ],
   footer: ["Viết tay bằng HTML, CSS, JavaScript cùng Claude Code · cập nhật 11/2026", "Hand-written in HTML, CSS and JavaScript with Claude Code · updated November 2026"],
   figure: ["Hình", "Fig."], openBook: ["Lật brochure", "Flip through the brochure"],
@@ -857,7 +870,7 @@ const UI = {
   factsTitle: ["thông tin nhanh", "at a glance"],
   studiesTitle: ["nghiên cứu đang tham gia", "ongoing studies"], qLabel: ["câu hỏi", "question"],
   alongsideTitle: ["song song với đó", "alongside"],
-  kVisual: ["tương tác", "interactive"], kSlides: ["slides", "slides"], kCheat: ["cheat sheet", "cheat sheets"], kVideo: ["video", "video"], kSheets: ["phiếu bài tập", "worksheets"],
+  kVisual: ["tương tác", "interactive"], kSlides: ["slides", "slides"], kCheat: ["cheat sheet", "cheat sheets"], kVideo: ["video", "video"], kSheets: ["phiếu bài tập", "worksheets"], unitN: ["Chặng", "Unit"],
   openVisual: ["mở visual", "open visual"], none: ["chưa có", "not yet"],
   sheetNote: ["Phiếu bài tập là bản mình dịch từ phiếu của giáo viên ở trường, nên chỉ ghi tên.", "Worksheets are my translations of the school teacher's sheets, so only titles are listed."],
   privateNote: ["Các bài này viết cùng Claude; nếu link chưa mở được, nhắn mình để xin quyền xem.", "These lessons were written with Claude; if a link doesn't open, message me for access."],
@@ -879,7 +892,7 @@ const CHAPTERS = [
   { id: "journey", title: ["Hành trình", "The path"], tab: ["Hành trình", "The path"], scribble: ["bấm chồng ảnh để xem hình", "tap a photo pile to look"],
     intro: ["Từ giảng đường, qua phòng lab, đến bệnh viện. Mỗi thẻ là một mốc; chồng ảnh bên dưới là poster, dự án và chứng nhận có được ở mốc đó.", "From lecture hall, through the lab, to the hospital. Each card is a milestone; the photo pile holds the posters, projects and certificates from it."] },
   { id: "research", title: ["Nghiên cứu", "Research"], tab: ["Nghiên cứu", "Research"] },
-  { id: "teach", title: ["Dạy học", "Teaching"], tab: ["Dạy học", "Teaching"], scribble: ["bấm một thẻ để mở tài liệu", "tap a card to open it"] },
+  { id: "teach", title: ["Dạy học", "Teaching"], tab: ["Dạy học", "Teaching"], scribble: ["theo mạch dạy của trường", "in the school's teaching order"] },
   { id: "learn", title: ["Tự học", "Self-study"], tab: ["Tự học", "Self-study"],
     intro: ["Những chủ đề mình tự học ngoài giờ, mỗi bài kèm một trang để thực hành.", "Topics I teach myself after hours, each lesson with a page to practise on."] },
   { id: "code", title: ["Học code", "Learning to code"], tab: ["Học code", "Code"],
@@ -990,46 +1003,31 @@ function flipBook(dir) {
   document.querySelector('[data-flip="1"]').disabled = bookAt === leaves + 1;
 }
 
-/* ---- 4. Dạy học: 13 thẻ học, bấm mở bảng tài liệu của K đó ---- */
+/* ---- 4. Dạy học: mỗi kì một bản tổng hợp, chặng nối chặng ---- */
 const inK = (x, k) => k >= x.ks[0] && k <= x.ks[1];
-function kFiles(k) {
-  const T = ME.tutor, ab = [3 * k - 2, 3 * k - 1, 3 * k];
-  const join = (arr) => arr.length ? arr.join(`<span class="sep"> · </span>`) : `<span class="note">${t(UI.none)}</span>`;
-  const link = (x) => `<a href="${esc(x.url)}" target="_blank" rel="noopener">${t(x.name)}</a>`;
-  return {
-    visual: T.lessons.filter((x) => inK(x, k)).map((x) => `<a href="${esc(x.url)}#k${k}" target="_blank" rel="noopener">Visual K${k} · ${esc(T.tools[k - 1])}</a>`),
-    slides: T.slides.filter((x) => inK(x, k)).map(link), cheats: T.cheats.filter((x) => inK(x, k)).map(link),
-    videos: T.videos.filter((v) => inK(v, k)).map((v) => `<button class="textbtn" data-video="${esc(v.src)}" data-poster="${esc(v.poster)}">${t(v.name)}</button>`),
-    ab, join,
-  };
-}
-function openK(k) {
-  const T = ME.tutor, f = kFiles(k), n = T.stages.length;
-  $("#kBox").innerHTML = `<div class="dlg-head"><h4><span style="color:var(--rose)">K${k}</span> · ${t(T.stages[k - 1])}</h4><button class="icon-btn" data-kclose aria-label="${t(UI.close)}">✕</button></div>
-    <dl class="kfiles">
-      <dt>${t(UI.kVisual)}</dt><dd>${f.join(f.visual)}</dd>
-      <dt>${t(UI.kSlides)}</dt><dd>${f.join(f.slides)}</dd>
-      <dt>${t(UI.kCheat)}</dt><dd>${f.join(f.cheats)}</dd>
-      <dt>${t(UI.kVideo)}</dt><dd>${f.join(f.videos)}</dd>
-      <dt>${t(UI.kSheets)}</dt><dd><ol class="ab">${f.ab.map((a) => `<li><b>AB${a}</b><span>${esc(T.worksheets[a - 1])}</span></li>`).join("")}</ol></dd>
-    </dl>
-    <div class="dlg-nav"><button class="textbtn" data-kopen="${k - 1}" ${k === 1 ? "disabled" : ""}>← K${k - 1}</button>
-      <span class="note">${t(UI.sheetNote)}</span>
-      <button class="textbtn" data-kopen="${k + 1}" ${k === n ? "disabled" : ""}>K${k + 1} →</button></div>`;
-  if (!$("#kDlg").open) $("#kDlg").showModal();
+function unitHTML(u, i) {
+  const T = ME.tutor, k0 = u.ks[0], ks = [];
+  for (let k = u.ks[0]; k <= u.ks[1]; k++) ks.push(k);
+  const link = (x, label) => `<a href="${esc(x.url)}" target="_blank" rel="noopener">${label}</a>`;
+  const mat = [
+    ...T.slides.filter((x) => inK(x, k0)).map((x) => link(x, t(UI.kSlides))),
+    ...T.videos.filter((v) => inK(v, k0)).map((v) => `<button class="textbtn" data-video="${esc(v.src)}" data-poster="${esc(v.poster)}">${t(UI.kVideo)}</button>`),
+    ...T.cheats.filter((x) => inK(x, k0)).map((x) => link(x, `cheat sheet ${t(x.name).split(" · ")[1]}`)),
+    ...T.lessons.filter((x) => inK(x, k0)).map((x) => `<a href="${esc(x.url)}#k${k0}" target="_blank" rel="noopener">visual ${t(UI.kVisual)}</a>`),
+  ];
+  const ab = ks.flatMap((k) => [3 * k - 2, 3 * k - 1, 3 * k]);
+  return `<div class="unit"><span class="uk">${t(UI.unitN)} ${i + 1} · K${u.ks[0]}–K${u.ks[1]}</span><h4>${t(u.title)}</h4>
+    <ol>${ks.map((k) => `<li><b>K${k}</b><span>${t(T.stages[k - 1])}</span></li>`).join("")}</ol>
+    <p class="mat">${mat.join(`<span class="sep"> · </span>`)}</p>
+    <details><summary>${ab.length} ${t(UI.kSheets)} · AB${ab[0]}–AB${ab[ab.length - 1]}</summary><ol class="ab">${ab.map((a) => `<li><b>AB${a}</b><span>${esc(T.worksheets[a - 1])}</span></li>`).join("")}</ol></details></div>`;
 }
 function tutorHTML() {
-  const T = ME.tutor, n = T.stages.length, decks = T.slides.filter((x) => /slides/i.test(x.name[1])).length;
-  const tally = lang === "vi"
-    ? `${n} thẻ · ${T.tools.length} visual tương tác · ${decks} bộ slides · ${T.cheats.length} cheat sheet · ${T.videos.length} video · ${T.worksheets.length} phiếu bài tập`
-    : `${n} cards · ${T.tools.length} interactive visuals · ${decks} slide decks · ${T.cheats.length} cheat sheets · ${T.videos.length} videos · ${T.worksheets.length} worksheets`;
+  const T = ME.tutor;
   return `<p class="intro" style="font-style:normal;color:var(--ink)"><b>${t(T.title)}.</b> ${t(T.text)}</p>
-    <p class="tally">${tally}</p>
-    <div class="kgrid">${T.stages.map((st, i) => {
-      const k = i + 1, f = kFiles(k);
-      const m = [f.visual.length && t(UI.kVisual), f.slides.length && "slides", f.cheats.length && "cheat", f.videos.length && "video", "3 AB"].filter(Boolean).join(" · ");
-      return `<button class="kc" data-kopen="${k}"><span class="kn">K${k}</span><span class="kt">${t(st)}</span><span class="km">${m}</span></button>`;
-    }).join("")}</div>`;
+    ${T.terms.map((tm) => `<div class="term"><span class="tape"></span><b class="t">${t(tm.name)}</b><p class="sum">${t(tm.sum)}</p>
+      <div class="flow">${tm.units.map(unitHTML).join("")}</div></div>`).join("")}
+    <div class="term-next">${t(T.next)}</div>
+    <p class="note term-note">${t(UI.sheetNote)}</p>`;
 }
 
 /* ---- 6. Học code (GitHub lấy trực tiếp khi mở trang) ---- */
@@ -1084,9 +1082,8 @@ function paintGitHub() {
 }
 
 /* ---- Nội dung từng trang ---- */
-const folderCover = (w) => { const l = w.lessons.find((x) => x.n === w.cover); if (!l || !l.video) return "";
-  return `<figure class="fcover"><span class="tape"></span><button class="vthumb" data-video="${esc(l.video)}" data-poster="${esc(l.video.replace(".mp4", "-cover.jpg"))}" aria-label="${t(UI.videoLink)} · ${t(UI.lessonN)} ${l.n}"><img src="${esc(l.video.replace(".mp4", "-cover.jpg"))}" width="1280" height="720" loading="lazy" alt=""></button><figcaption>Video ${t(UI.lessonN)} ${l.n} · ${t(l.title)}</figcaption></figure>`; };
-const lessonLi = (l) => `<li${l.video ? ' class="th"' : ""}>${l.video ? `<button class="vthumb" data-video="${esc(l.video)}" data-poster="${esc(l.video.replace(".mp4", "-cover.jpg"))}" aria-label="${t(UI.videoLink)} · ${t(UI.lessonN)} ${l.n}"><img src="${esc(l.video.replace(".mp4", "-cover-sm.jpg"))}" width="400" height="225" loading="lazy" alt=""></button>` : ""}<span class="ln">${t(UI.lessonN)} ${l.n}</span><span class="lt">${t(l.title)}</span>
+const folderArt = (w) => w.art ? `<figure class="fart"><span class="tape"></span><img src="${esc(w.art)}" width="1280" height="720" loading="lazy" alt=""></figure>` : "";
+const lessonLi = (l) => `<li><span class="ln">${t(UI.lessonN)} ${l.n}</span><span class="lt">${t(l.title)}</span>
           <span class="ll"><a href="${esc(l.lesson)}" target="_blank" rel="noopener">${t(UI.lessonLink)}</a> · <a href="${esc(l.practice)}" target="_blank" rel="noopener">${t(UI.practiceLink)}</a>${l.video ? ` · <button class="textbtn" data-video="${esc(l.video)}" data-poster="${esc(l.video.replace(".mp4", "-cover.jpg"))}">${t(UI.videoLink)}</button>` : ""}</span></li>`;
 function chapterBody(id) {
   switch (id) {
@@ -1103,7 +1100,7 @@ function chapterBody(id) {
     case "research": return `<div class="qs">${ME.interests.map((x, i) => `<div class="q"><b>${t(UI.qLabel)} ${i + 1}</b>${t(x)}</div>`).join("")}</div>
       <div class="clip"><h3 class="lbl">${t(UI.studiesTitle)}</h3><ul>${ME.studies.map((s) => `<li>${t(s.t)} <span class="at">· ${t(s.at)}</span></li>`).join("")}</ul></div>`;
     case "teach": return tutorHTML();
-    case "learn": return `<div class="folders">${ME.learn.map((w) => `<article class="folder" data-tab="${t(w.who)}"><h3>${t(w.title)}</h3><p>${t(w.text)}</p>${folderCover(w)}
+    case "learn": return `<div class="folders">${ME.learn.map((w) => `<article class="folder" data-tab="${t(w.who)}"><h3>${t(w.title)}</h3><p>${t(w.text)}</p>${folderArt(w)}
         <div class="sheet">${w.parts ? w.parts.map((p, pi) => `<details class="part"><summary><span class="ln">${t(UI.partN)} ${"ABCDEFGH"[pi]}</span>${t(p.title)} <span class="pc">· ${t(UI.lessonsN)} ${p.from}–${p.to}</span></summary><ol class="lessons">${w.lessons.filter((l) => l.n >= p.from && l.n <= p.to).map(lessonLi).join("")}</ol></details>`).join("") : `<ol class="lessons">${w.lessons.map(lessonLi).join("")}</ol>`}</div></article>`).join("")}</div>
       <p class="note" style="margin-top:26px">${t(UI.privateNote)}</p>`;
     case "code": return codeHTML();
@@ -1159,8 +1156,6 @@ document.addEventListener("click", (e) => {
   if (q("[data-gal]")) return openGallery(+q("[data-gal]").dataset.gal);
   if (q("[data-gstep]")) { gal.i += +q("[data-gstep]").dataset.gstep; return drawGallery(); }
   if (q("[data-gclose]") || e.target === $("#galDlg")) return $("#galDlg").close();
-  if (q("[data-kopen]")) return openK(+q("[data-kopen]").dataset.kopen);
-  if (q("[data-kclose]") || e.target === $("#kDlg")) return $("#kDlg").close();
   const vid = q("[data-video]");
   if (vid) { const v = $("#vidPlayer"); v.src = vid.dataset.video; v.poster = vid.dataset.poster; $("#vidDlg").showModal(); v.play().catch(() => {}); return; }
   const zoom = q("[data-zoom]");
