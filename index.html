@@ -187,7 +187,7 @@
   .q:nth-child(3) { background: var(--note-p); transform: rotate(-1deg); } .q:nth-child(4) { background: var(--note-g); transform: rotate(2.2deg) translateY(6px); }
   .clip { position: relative; max-width: 760px; margin: 10px auto 0; background: var(--card); box-shadow: var(--shadow); padding: 36px 28px 22px; border-top: 4px solid var(--kraft); }
   .clip::before { content: ""; position: absolute; top: -16px; left: 50%; width: 120px; height: 26px; margin-left: -60px; background: linear-gradient(#a7a39a, #77736b); border-radius: 6px 6px 3px 3px; }
-  .clip ul { margin: 0; padding-left: 1.1em; } .clip li { margin-bottom: 6px; } .clip li::marker { content: "☐  "; color: var(--faint); }
+  .clip ul { margin: 0; padding-left: 1.1em; } .clip li { margin-bottom: 6px; } .clip li::marker { content: "☐  "; color: var(--faint); } .clip li .at { font-size: .88em; color: var(--soft); white-space: nowrap; }
 
   /* ---- 4. dạy học: 13 thẻ học ---- */
   .tally { font: 20px var(--hand); color: var(--soft); margin: -10px 0 22px; }
@@ -521,6 +521,7 @@ const ME = {
     { date: "06/2026 – nay", kind: "research", now: true, title: ["Trợ lý nghiên cứu · BV Bệnh Nhiệt đới", "Research Assistant · Hospital for Tropical Diseases"], org: ["Bệnh viện Bệnh Nhiệt đới TP.HCM", "Hospital for Tropical Diseases, HCMC"],
       points: [["Bắt đầu ngay sau khi kết thúc thực tập ở ĐH Y Dược, quay lại bệnh viện nơi mình từng thực tập vi sinh.", "Started right after the molecular biomedicine internship ended, returning to the hospital where I had interned in microbiology."],
                ["Nghiên cứu vi khuẩn Gram âm kháng carbapenem và E. coli kháng carbapenem gây nhiễm khuẩn huyết, kết hợp dữ liệu lâm sàng với giải trình tự toàn bộ hệ gen.", "Research on carbapenem-resistant Gram-negative bacteria and carbapenem-resistant E. coli in bloodstream infections, linking clinical data with whole-genome sequencing."],
+               ["Đang tham gia dự án phân tích đặc điểm nhiễm trùng huyết do E. coli tại bệnh viện giai đoạn 2021–2025.", "Now working on a study of the characteristics of E. coli bloodstream infection at the hospital from 2021 to 2025."],
                ["Đồng tác giả 3 poster hội nghị năm 2026, trong đó một poster đạt giải Bình chọn nhiều nhất.", "Co-author of 3 conference posters in 2026, one of which won the People's Choice award."]],
       items: [{ p: "poster", i: 0 }, { p: "poster", i: 1 }, { p: "poster", i: 2 }] },
     { date: "08/2026 – nay", kind: "research", now: true, title: ["Trợ lý nghiên cứu · BV Quân y 175", "Research Assistant · 175 Military Hospital"], org: ["Khoa Thần kinh, Bệnh viện Quân y 175", "Neurophysiology Department, 175 Military Hospital"],
@@ -572,10 +573,12 @@ const ME = {
     { title: ["Mô hình tế bào gan từ hiPSC để nghiên cứu ung thư gan liên quan NAFLD/NASH", "hiPSC-derived hepatocyte models for studying NAFLD/NASH-related HCC"],
       where: ["Poster cá nhân · Stem Cell Innovation Contest 2025", "Individual poster · Stem Cell Innovation Contest 2025"], img: "img/poster-2025-hipsc-nafld.jpg", thumb: "img/poster-2025-hipsc-nafld-sm.jpg" },
   ],
+  // Nghiên cứu đang tham gia; at = nơi làm.
   studies: [
-    ["Hiệu quả nghiệm pháp Epley so với Semont-Plus trong chóng mặt tư thế kịch phát lành tính", "Epley vs Semont-Plus maneuver in benign paroxysmal positional vertigo"],
-    ["Độ cứng gan (FibroScan) và chỉ dấu viêm với tiên lượng đột quỵ thiếu máu não có MASLD", "Liver stiffness (FibroScan) and inflammation in ischemic stroke prognosis with MASLD"],
-    ["Sổ đăng ký Quốc gia bệnh ALS Việt Nam", "The Vietnam National ALS Registry"],
+    { t: ["Phân tích đặc điểm nhiễm trùng huyết do E. coli, 2021–2025", "Characteristics of E. coli bloodstream infection, 2021–2025"], at: ["BV Bệnh Nhiệt đới", "Hospital for Tropical Diseases"] },
+    { t: ["Hiệu quả nghiệm pháp Epley so với Semont-Plus trong chóng mặt tư thế kịch phát lành tính", "Epley vs Semont-Plus maneuver in benign paroxysmal positional vertigo"], at: ["BV Quân y 175", "175 Military Hospital"] },
+    { t: ["Độ cứng gan (FibroScan) và chỉ dấu viêm với tiên lượng đột quỵ thiếu máu não có MASLD", "Liver stiffness (FibroScan) and inflammation in ischemic stroke prognosis with MASLD"], at: ["BV Quân y 175", "175 Military Hospital"] },
+    { t: ["Sổ đăng ký Quốc gia bệnh ALS Việt Nam", "The Vietnam National ALS Registry"], at: ["BV Quân y 175", "175 Military Hospital"] },
   ],
 
   // Dạy & chia sẻ: tài liệu gia sư Sinh học lớp 10 (International German School).
@@ -844,7 +847,7 @@ const UI = {
   nowTag: ["đang làm", "now"],
   rolesTitle: ["ba việc mình làm", "three things I do"], storyTitle: ["mình đến đây thế nào", "how I got here"], goalTitle: ["mục tiêu dài hạn", "long-term goal"],
   factsTitle: ["thông tin nhanh", "at a glance"],
-  studiesTitle: ["đang tham gia tại BV Quân y 175", "ongoing at 175 Military Hospital"], qLabel: ["câu hỏi", "question"],
+  studiesTitle: ["nghiên cứu đang tham gia", "ongoing studies"], qLabel: ["câu hỏi", "question"],
   alongsideTitle: ["song song với đó", "alongside"],
   kVisual: ["tương tác", "interactive"], kSlides: ["slides", "slides"], kCheat: ["cheat sheet", "cheat sheets"], kVideo: ["video", "video"], kSheets: ["phiếu bài tập", "worksheets"],
   openVisual: ["mở visual", "open visual"], none: ["chưa có", "not yet"],
@@ -1090,7 +1093,7 @@ function chapterBody(id) {
       <blockquote class="goal"><p>${t(ME.goal)}</p><cite>— ${t(UI.goalTitle)}</cite></blockquote>`;
     case "journey": return journeyHTML();
     case "research": return `<div class="qs">${ME.interests.map((x, i) => `<div class="q"><b>${t(UI.qLabel)} ${i + 1}</b>${t(x)}</div>`).join("")}</div>
-      <div class="clip"><h3 class="lbl">${t(UI.studiesTitle)}</h3><ul>${ME.studies.map((s) => `<li>${t(s)}</li>`).join("")}</ul></div>`;
+      <div class="clip"><h3 class="lbl">${t(UI.studiesTitle)}</h3><ul>${ME.studies.map((s) => `<li>${t(s.t)} <span class="at">· ${t(s.at)}</span></li>`).join("")}</ul></div>`;
     case "teach": return tutorHTML();
     case "learn": return `<div class="folders">${ME.learn.map((w) => `<article class="folder" data-tab="${t(w.who)}"><h3>${t(w.title)}</h3><p>${t(w.text)}</p>${folderCover(w)}
         <div class="sheet">${w.parts ? w.parts.map((p, pi) => `<details class="part"><summary><span class="ln">${t(UI.partN)} ${"ABCDEFGH"[pi]}</span>${t(p.title)} <span class="pc">· ${t(UI.lessonsN)} ${p.from}–${p.to}</span></summary><ol class="lessons">${w.lessons.filter((l) => l.n >= p.from && l.n <= p.to).map(lessonLi).join("")}</ol></details>`).join("") : `<ol class="lessons">${w.lessons.map(lessonLi).join("")}</ol>`}</div></article>`).join("")}</div>
