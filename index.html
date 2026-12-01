@@ -21,8 +21,8 @@
      Hai màu mực lấy từ hình bài giảng Di truyền: xanh (từ bố), hồng (từ mẹ).
      ============================================================ */
   :root {
-    --desk: #e3dac7; --paper: #fbf7ee; --card: #fffdf8; --ink: #1d2230; --soft: #59554c; --faint: #8b8577;
-    --rule: #ddd3bf; --blue: #284a80; --rose: #b0446a; --grid: rgba(40, 74, 128, .05); --cardline: rgba(40, 74, 128, .15);
+    --desk: #e3dac7; --paper: #fbf7ee; --card: #fffdf8; --ink: #1d2230; --soft: #59554c; --faint: #64605a;
+    --rule: #ddd3bf; --blue: #284a80; --rose: #9e3a5d; --grid: rgba(40, 74, 128, .05); --cardline: rgba(40, 74, 128, .15);
     --note-y: #f7e9a6; --note-b: #d3e3f3; --note-p: #f5d3de; --note-g: #d8e9cb; --note-o: #f6dcc4; --kraft: #dcc7a2;
     --tape: rgba(244, 236, 210, .82); --shadow: 0 1px 1px rgba(0,0,0,.06), 0 14px 30px -22px rgba(30, 25, 10, .55);
     --serif: "Newsreader", "Iowan Old Style", Georgia, serif; --hand: "Patrick Hand", "Comic Sans MS", cursive;
@@ -30,8 +30,8 @@
     color-scheme: light;
   }
   :root[data-theme="dark"] {   /* tắt đèn: mặt bàn gỗ sẫm, giấy ngả màu */
-    --desk: #12110e; --paper: #201e19; --card: #282620; --ink: #ebe5d6; --soft: #b6ae9e; --faint: #8b8475;
-    --rule: #3a362e; --blue: #93b3e6; --rose: #e58ca9; --grid: rgba(255,255,255,.025); --cardline: rgba(147, 179, 230, .16);
+    --desk: #12110e; --paper: #201e19; --card: #282620; --ink: #ebe5d6; --soft: #c0b8a8; --faint: #aaa292;
+    --rule: #3a362e; --blue: #93b3e6; --rose: #ec9bb5; --grid: rgba(255,255,255,.025); --cardline: rgba(147, 179, 230, .16);
     --note-y: #4b4426; --note-b: #233650; --note-p: #4b2735; --note-g: #2c3e27; --note-o: #4a3424; --kraft: #4b3e2b;
     --tape: rgba(130, 120, 95, .55); --shadow: 0 1px 1px rgba(0,0,0,.4), 0 16px 32px -20px rgba(0,0,0,.9);
     color-scheme: dark;
@@ -53,6 +53,7 @@
   /* thanh trên cùng */
   nav.top { position: sticky; top: 0; z-index: 40; background: color-mix(in srgb, var(--desk) 88%, transparent); backdrop-filter: blur(6px); }
   nav.top .in { max-width: 1120px; margin: 0 auto; padding: 0 24px; height: 50px; display: flex; align-items: center; gap: 20px; font-size: 15px; }
+  nav.top a, nav.top button { display: inline-flex; align-items: center; min-height: 44px; }
   nav.top .who { margin-right: auto; color: var(--ink); text-decoration: none; font-weight: 600; }
   nav.top .who i { font-weight: 400; color: var(--soft); }
   nav.top .in > * { white-space: nowrap; }
@@ -384,9 +385,9 @@
   .bcover .cf::before { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 46px; background: linear-gradient(90deg, #172238, #1c2a44 70%, rgba(0,0,0,.25)); }
   .bcover .label { position: absolute; left: 50%; top: 42%; width: min(460px, 84vw); transform: translate(-50%, -50%); background: #fbf7ee; color: #1d2230;
     padding: 26px 28px 22px; text-align: center; box-shadow: 0 2px 4px rgba(0,0,0,.3); border: 1px solid #ddd3bf; outline: 1px solid #ddd3bf; outline-offset: -8px; }
-  .bcover .label h1 { margin: 0; font-size: clamp(28px, 4vw, 36px); line-height: 1.1; font-weight: 500; }
+  .bcover .label .cname { margin: 0; font: 500 clamp(28px, 4vw, 36px)/1.1 var(--serif); color: #1d2230; }
   .bcover .label p { margin: 8px 0 0; font: 21px var(--hand); color: #59554c; }
-  .bcover .label small { display: block; margin-top: 10px; font: 12px var(--mono); color: #8b8577; letter-spacing: .08em; }
+  .bcover .label small { display: block; margin-top: 10px; font: 12px var(--mono); color: #64605a; letter-spacing: .08em; }
   .bcover .hint { position: absolute; left: 0; right: 0; bottom: 8%; text-align: center; font: 19px var(--hand); color: rgba(251,247,238,.65); }
   .bcover button { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
   .bcover.open .leaf-c { transform: rotateY(-178deg); }
@@ -460,6 +461,16 @@
     .paged .sticky small { font-size: 11.5px; margin-top: 4px; }
     .paged .head-links { margin-top: 12px; font-size: 15px; }
   }
+  @media (max-width: 400px) {   /* điện thoại hẹp: trang đầu vẫn gọn trong một màn hình */
+    .paged .polaroid img { height: min(22vh, 200px); }
+    .paged .spread > div:first-child { padding: 14px 14px 10px; gap: 14px; }
+    .paged .spread > div:last-child { padding: 10px 14px 14px; }
+    .paged h1 { font-size: 26px; }
+    .paged .role { font-size: 14px; }
+    .paged .lead { font-size: 14.5px; line-height: 1.42; }
+    .paged .notes { margin-top: 10px; } .paged .sticky { font-size: 13px; padding: 7px 7px 8px; } .paged .sticky small { font-size: 11px; }
+    .paged .head-links { margin-top: 8px; }
+  }
   @media (max-width: 1180px) { .tabs { display: none; } }
   @media (max-width: 900px) {
     .page { margin: 40px 14px; padding: 40px 26px 44px 52px; }
@@ -500,7 +511,7 @@ document.documentElement.classList.add("paged");
 if (!location.hash) document.documentElement.classList.add("has-cover");
 </script>
 <div class="bcover" id="bcover"><div class="leaf-c"><div class="cf">
-  <div class="label"><h1 id="coverName"></h1><p data-t="coverSub"></p><small>2022 →</small></div>
+  <div class="label"><p class="cname" id="coverName"></p><p data-t="coverSub"></p><small>2022 →</small></div>
   <div class="hint" data-t="coverHint"></div>
 </div><div class="cb"></div></div><button type="button" id="coverBtn"></button></div>
 <nav class="top"><div class="in">
@@ -1188,7 +1199,7 @@ function liveHTML() {
   if (gh.state === "loading") return `<p>${t(UI.liveLoading)}</p>`;
   if (gh.state === "fail") return `<p>${t(UI.liveFail)} <a href="${ghUrl("")}" target="_blank" rel="noopener">github.com/${esc(ME.github)}</a></p>`;
   const last = Object.values(gh.repos).sort().pop();
-  return `<ol>${gh.commits.map((c) => `<li><code>${esc(c.sha)}</code> <a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.msg)}</a><br><span style="color:#888">${esc(ago(c.date))}</span></li>`).join("")}</ol>
+  return `<ol>${gh.commits.map((c) => `<li><code>${esc(c.sha)}</code> <a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.msg)}</a><br><span style="color:#64605a">${esc(ago(c.date))}</span></li>`).join("")}</ol>
     <div class="dash"></div><div class="tot"><span>${t(UI.repos)}</span><b>${gh.count}</b></div><div class="tot"><span>${t(UI.lastPush)}</span><b>${esc(ago(last))}</b></div>
     <div class="dash"></div><p style="text-align:center;margin:0">${t(UI.thanks)}</p>`;
 }
