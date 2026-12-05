@@ -840,11 +840,12 @@ const ME = {
       ] },
     { who: ["Tự học", "Self-study"],
       title: ["Trục ruột–não: 16 tuần từ vi sinh tới não", "The gut–brain axis: 16 weeks from microbes to brain"],
-      text: ["Dự án tự học riêng, 16 tuần theo bốn giai đoạn: nền tảng, cơ chế, dinh dưỡng và can thiệp, nâng cao. Mỗi khẳng định đều gắn nhãn mức bằng chứng. Đang học tuần 1.",
-             "My own self-study project: 16 weeks in four phases, foundations, mechanisms, nutrition and interventions, then advanced topics. Every claim carries an evidence label. Currently in week 1."],
+      text: ["Dự án tự học riêng, 16 tuần theo bốn giai đoạn: nền tảng, cơ chế, dinh dưỡng và can thiệp, nâng cao. Mỗi khẳng định đều gắn nhãn mức bằng chứng. Đang học tuần 2.",
+             "My own self-study project: 16 weeks in four phases, foundations, mechanisms, nutrition and interventions, then advanced topics. Every claim carries an evidence label. Currently in week 2."],
       art: "img/abstract-selfstudy-gutbrain.svg",
       lessons: [
         { n: 1, title: ["Hệ vi sinh vật ruột: sinh thái và cấu trúc", "The gut microbiome: ecology and structure"], lesson: "https://claude.ai/artifact/PfxKDE4d5AHFT26o3KNLAt", practice: "https://claude.ai/artifact/R2VgbvWzgCPZGUNiNdiwuD" },
+        { n: 2, title: ["Phương pháp nghiên cứu vi sinh", "Methods in microbiome research"], lesson: ["https://claude.ai/artifact/NknpQ1Bk55peRhbrwiCBUg", "https://claude.ai/artifact/LKfDtJRggAWzYTxMrobuCD"], practice: ["https://claude.ai/artifact/CABX3NjKRPmrQ7X1voqeHN", "https://claude.ai/artifact/4HGPhDWR2AyWNFxD2wwFoo"] },
       ] },
     { who: ["Tự học", "Self-study"],
       title: ["Network Spreading: protein lan kiểu prion", "Network Spreading: prion-like protein spread"],
@@ -1236,8 +1237,9 @@ function paintGitHub() {
 
 /* ---- Nội dung từng trang ---- */
 const folderArt = (w) => w.art ? `<figure class="fart"><span class="tape"></span><img src="${esc(w.art)}" width="1280" height="720" loading="lazy" alt=""></figure>` : "";
+const link2 = (u) => Array.isArray(u) ? t(u) : u;   // link một ngôn ngữ, hoặc [vi, en]
 const lessonLi = (l) => `<li><span class="ln">${t(UI.lessonN)} ${l.n}</span><span class="lt">${t(l.title)}</span>
-          <span class="ll"><a href="${esc(l.lesson)}" target="_blank" rel="noopener">${t(UI.lessonLink)}</a> · <a href="${esc(l.practice)}" target="_blank" rel="noopener">${t(UI.practiceLink)}</a>${l.video ? ` · <button class="textbtn" data-video="${esc(l.video)}" data-poster="${esc(l.video.replace(".mp4", "-cover.jpg"))}">${t(UI.videoLink)}</button>` : ""}</span></li>`;
+          <span class="ll"><a href="${esc(link2(l.lesson))}" target="_blank" rel="noopener">${t(UI.lessonLink)}</a> · <a href="${esc(link2(l.practice))}" target="_blank" rel="noopener">${t(UI.practiceLink)}</a>${l.video ? ` · <button class="textbtn" data-video="${esc(l.video)}" data-poster="${esc(l.video.replace(".mp4", "-cover.jpg"))}">${t(UI.videoLink)}</button>` : ""}</span></li>`;
 function chapterBody(id) {
   switch (id) {
     case "about": return `<div class="about-grid">
@@ -1254,7 +1256,7 @@ function chapterBody(id) {
       <div class="clip"><h3 class="lbl">${t(UI.studiesTitle)}</h3><ul>${ME.studies.map((s) => `<li>${t(s.t)} <span class="at">· ${t(s.at)}</span></li>`).join("")}</ul></div>`;
     case "teach": return tutorHTML();
     case "learn": return `<div class="folders">${ME.learn.map((w) => `<article class="folder" data-tab="${t(w.who)}"><h3>${t(w.title)}</h3>${folderArt(w)}
-        <details class="more fold"><summary>${w.lessons.length} ${t(UI.lessonsWord)}${w.parts ? ` · ${w.parts.length} ${t(UI.partsWord)}` : ""}</summary><p>${t(w.text)}</p>
+        <details class="more fold"><summary>${w.lessons.length} ${w.lessons.length === 1 && lang === "en" ? "lesson" : t(UI.lessonsWord)}${w.parts ? ` · ${w.parts.length} ${t(UI.partsWord)}` : ""}</summary><p>${t(w.text)}</p>
         <div class="sheet">${w.parts ? w.parts.map((p, pi) => `<details class="part"><summary><span class="ln">${t(UI.partN)} ${"ABCDEFGH"[pi]}</span>${t(p.title)} <span class="pc">· ${t(UI.lessonsN)} ${p.from}–${p.to}</span></summary><ol class="lessons">${w.lessons.filter((l) => l.n >= p.from && l.n <= p.to).map(lessonLi).join("")}</ol></details>`).join("") : `<ol class="lessons">${w.lessons.map(lessonLi).join("")}</ol>`}</div></details></article>`).join("")}</div>
       <p class="note" style="margin-top:26px">${t(UI.privateNote)}</p>`;
     case "code": return codeHTML();
