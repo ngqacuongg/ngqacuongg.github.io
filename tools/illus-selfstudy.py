@@ -206,20 +206,22 @@ def gutbrain():
     b += sub(cx + r + 25, cy + 36, "short-chain fatty acids")
     b += label(cx + r + 25, cy + 130, "Serotonin cell", lx=ec + 36, ly=cy + 110)
     b += sub(cx + r + 25, cy + 156, "enterochromaffin cell")
-    # dòng thời gian 16 tuần
+    # dòng thời gian 36 tuần
     y0, x0, x1 = 640, 140, 1140
-    phases = [("Foundations", "#d6e6c3"), ("Mechanisms", "#b4d38c"), ("Nutrition & interventions", "#8bbb54"), ("Advanced", "#5d8f27")]
-    step = (x1 - x0) / 16
-    for i, (name, c) in enumerate(phases):
-        xa = x0 + i * 4 * step
-        b += f'<rect x="{xa:.0f}" y="{y0}" width="{4 * step - 4:.0f}" height="18" rx="4" fill="{c}"/>'
-        b += sub(xa + 2 * step, y0 + 46, name, anchor="middle", size=19, color=INK)
-    for w in range(17):
+    phases = [(1, 2, "Intro", "#e1eed3"), (3, 7, "Gut & brain", "#c8e0ab"), (8, 14, "Pathways", "#aed18a"),
+              (15, 21, "Depth", "#92bf66"), (22, 27, "Clinical", "#77ab48"), (28, 32, "Methods & data", "#5e9330"),
+              (33, 36, "Review", "#467a1d")]
+    step = (x1 - x0) / 36
+    for i, (a, z, name, c) in enumerate(phases):
+        xa, xz = x0 + (a - 1) * step, x0 + z * step
+        b += f'<rect x="{xa:.0f}" y="{y0}" width="{xz - xa - 4:.0f}" height="18" rx="4" fill="{c}"/>'
+        b += sub((xa + xz) / 2, y0 + 46, name, anchor="middle", size=17, color=INK)
+    for w in range(0, 37, 6):
         b += f'<line x1="{x0 + w * step:.0f}" y1="{y0 - 6}" x2="{x0 + w * step:.0f}" y2="{y0}" stroke="{SOFT}" stroke-width="1.5"/>'
-    mx = x0 + 2 * step
-    b += f'<path d="M{mx},{y0 - 8} l-9,-14 l18,0 z" fill="{PLUM}"/>'
-    b += label(mx, y0 - 30, "Week 2 of 16", anchor="middle", color=PLUM, size=21)
-    svg(b, "gutbrain", "Gut microbes make short-chain fatty acids and signal through gut serotonin cells and the vagus nerve to the brain; a 16-week plan in four phases, now in week 2", bg)
+    mx = x0 + 2.5 * step
+    b += f'<path d="M{mx:.0f},{y0 - 8} l-9,-14 l18,0 z" fill="{PLUM}"/>'
+    b += label(mx + 60, y0 - 30, "Week 3 of 36", anchor="middle", color=PLUM, size=21)
+    svg(b, "gutbrain", "Gut microbes make short-chain fatty acids and signal through gut serotonin cells and the vagus nerve to the brain; a 36-week plan in seven phases, now in week 3", bg)
 
 
 # ---------------------------------------------------------------- 3. lan truyền theo mạng
