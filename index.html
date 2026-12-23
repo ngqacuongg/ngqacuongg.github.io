@@ -183,6 +183,10 @@
   ol.ab { list-style: none; margin: 0; padding: 0; } ol.ab li { display: grid; grid-template-columns: 3.2em 1fr; } ol.ab b { font-weight: 400; color: var(--faint); }
   .term-next { margin-top: var(--s3); padding: var(--s3) var(--s4); border: 1px dashed var(--rule-2); border-radius: var(--radius); font: 15px var(--sans); color: var(--faint); }
   .term-note { margin-top: var(--s3); }
+  .subject + .subject { margin-top: var(--s6); }
+  h3.subj { margin: 0 0 var(--s2); font: 600 20px var(--serif); }
+  .mdl { display: grid; grid-template-columns: 8em minmax(0, 1fr); gap: var(--s1) var(--s3); margin: var(--s3) 0; font: 15px/1.45 var(--sans); }
+  .mdl dt { color: var(--faint); } .mdl dd { margin: 0; } .mdl .sep { color: var(--faint); }
   .sec .intro { margin: 0 0 var(--s4); font: 16px/1.5 var(--sans); }
 
   /* ---- lập trình ---- */
@@ -261,6 +265,7 @@
     .flow { grid-template-columns: minmax(0, 1fr); }
     .krow dl, dl.kw, .contact li { grid-template-columns: minmax(0, 1fr); }
     .krow dl { margin-left: 0; }
+    .mdl { grid-template-columns: minmax(0, 1fr); }
     dl.kw dd { border-top: 0; padding-top: 0; }
     ol.lessons li { grid-template-columns: 4em minmax(0, 1fr); }
     ol.lessons .ll { grid-column: 2; white-space: normal; }
@@ -525,12 +530,38 @@ const ME = {
     { t: ["Sổ đăng ký Quốc gia bệnh ALS Việt Nam", "The Vietnam National ALS Registry"], at: ["BV Quân y 175", "175 Military Hospital"] },
   ],
 
+  // Dạy ESS bậc HL (chương trình IB mới). Kế hoạch 19 tuần, 7 module; mình tự học trước học sinh một tuần.
+  // Không ghi tên học sinh, không ghi lịch buổi học theo ngày.
+  ess: {
+    title: ["ESS · IB HL", "ESS · IB HL"],
+    sub: ["Environmental Systems and Societies, chương trình IB mới", "Environmental Systems and Societies, new IB syllabus"],
+    text: ["Kế hoạch 19 tuần, bảy module. Mình tự học trước học sinh một tuần; mỗi module có một việc phải làm được trước khi đi tiếp, và cuối khoá là đề Paper 1, Paper 2 bấm giờ.",
+           "A 19-week plan in seven modules. I study each topic a week ahead of my student; every module ends in one thing to be able to do before moving on, and the course closes with timed Paper 1 and Paper 2 practice."],
+    modules: [
+      { title: ["Luật chơi", "Rules of the game"], topics: ["Exam structure: Paper 1, Paper 2, IA", "Command terms: outline, explain, evaluate", "Markbands"],
+        check: ["Phân biệt được outline, explain và evaluate", "Tell outline, explain and evaluate apart"], slides: "https://claude.ai/artifact/PfVKaCWRJCRyQGDJsCsDpp" },
+      { title: ["Nền tảng", "Foundation"], topics: ["1.1 Perspectives", "1.2 Systems", "1.3 Sustainability", "HL.b Environmental economics", "HL.c Environmental ethics"],
+        check: ["Vẽ được sơ đồ hệ thống của một hồ nước", "Draw a systems diagram of a lake"], slides: "https://claude.ai/artifact/FzUDpueeaQzLw6be8iDgNC", practice: "https://claude.ai/artifact/DuDDTVwmTUwMBJW7YBYMXB" },
+      { title: ["Sinh thái", "Ecology"], topics: ["2.3 Biogeochemical cycles", "2.4 Climate and biomes", "2.5 Zonation, succession and change"],
+        check: ["Giải thích diễn thế bằng thay đổi NPP và sinh khối", "Explain succession through changes in NPP and biomass"] },
+      { title: ["Đa dạng sinh học", "Biodiversity"], topics: ["3.1 Biodiversity and evolution", "3.2 Human impact on biodiversity", "3.3 Conservation and regeneration", "HL.a Environmental law"],
+        check: ["So sánh ba mức đa dạng, tính chỉ số Simpson", "Compare three levels of diversity; use Simpson's index"] },
+      { title: ["Nước và đất", "Water and land"], topics: ["4.1 Water systems", "4.2 Water access, use and security", "4.3 Aquatic food production", "4.4 Water pollution", "5.1 Soil", "5.2 Agriculture and food"],
+        check: ["Vẽ vòng phản hồi dương của phú dưỡng", "Draw the positive feedback loop of eutrophication"] },
+      { title: ["Khí quyển, tài nguyên, con người", "Atmosphere, resources, people"], topics: ["6.1 The atmosphere", "6.2 Climate change: causes and impacts", "6.3 Mitigation and adaptation", "6.4 Stratospheric ozone", "7.1 Natural resources", "7.2 Energy sources", "7.3 Solid waste", "8.1 Human populations", "8.2 Urban systems", "8.3 Urban air pollution"],
+        check: ["Đánh giá một lựa chọn năng lượng qua ba góc nhìn", "Evaluate one energy choice through three lenses"] },
+      { title: ["Luyện đề", "Exam practice"], topics: ["Paper 1 HL, timed", "Paper 2 HL, timed", "Fixing the last weak points"],
+        check: ["Sửa xong năm lỗi cuối cùng từ hai đề thử", "Fix the last five mistakes from two mock papers"] },
+    ],
+  },
+
   // Dạy & chia sẻ: tài liệu gia sư Sinh học lớp 10 (International German School).
   // 13 stage K theo Lernplan của trường; mỗi stage có 3 phiếu bài tập (K1 = AB1–3 … K13 = AB37–39).
   // Tài liệu dùng chung cho nhiều stage ghi khoảng ks: [từ, đến].
   // Phiếu bài tập là bản dịch từ phiếu tiếng Đức của giáo viên, nên chỉ hiện tên, không cho tải.
   tutor: {
-    title: ["Gia sư Sinh học lớp 10 · International German School", "Grade 10 Biology tutoring · International German School"],
+    title: ["Sinh học · IB SL", "Biology · IB SL"],
+    sub: ["Lớp 10 · International German School", "Grade 10 · International German School"],
     // Mỗi kì một bản tổng hợp; các chặng gộp các stage K theo mạch dạy của trường. Sang kì mới thì thêm một phần tử vào terms.
     terms: [
       { name: ["Kì 1 · Lớp 10 · Di truyền", "Term 1 · Grade 10 · Genetics"], ks: [1, 13],
@@ -813,7 +844,7 @@ const ME = {
 const UI = {
   status: ME.status, lead: ME.lead,
   eyebrow: ["sổ tay làm việc · 2022 →", "working notebook · 2022 →"],
-  roles: ["Trợ lý nghiên cứu · Sinh học & Tâm lý học · Gia sư Sinh học", "Research assistant · Biology & Psychology · Biology tutor"],
+  roles: ["Trợ lý nghiên cứu · Sinh học & Tâm lý học · Gia sư Sinh học và ESS", "Research assistant · Biology & Psychology · Biology and ESS tutor"],
   portraitCap: ["Hình 0. Tốt nghiệp, 06/2026", "Fig. 0. Graduation, June 2026"],
   stamp: ["FULBRIGHT<br>VIỆT NAM<br>2022 — 2026<br>SINH · TÂM LÝ", "FULBRIGHT<br>VIETNAM<br>2022 — 2026<br>BIO · PSYCH"],
   nowLabel: ["hiện tại", "right now"], frontPage: ["Trang đầu", "Front page"], pagesLabel: ["trang", "page"], coverSub: ["sổ tay học tập", "learning notebook"], coverHint: ["bấm để mở sổ", "tap to open"], navNotebook: ["· sổ tay học tập", "· learning notebook"],
@@ -822,7 +853,7 @@ const UI = {
   notes: [
     { href: "#research", t: ["Mình đang tìm hiểu gì?", "What am I asking?"], s: ["4 câu hỏi về não, viêm và trục ruột–não", "4 questions on the brain, inflammation and the gut"] },
     { href: "#journey", t: ["Đã làm gì, ở đâu?", "What have I done?"], s: ["9 trang nhật ký, 12 hình đính kèm", "9 log pages, 12 attached figures"] },
-    { href: "#teach", t: ["Dạy Sinh học", "Teaching biology"], s: ["Kì 1 lớp 10: 4 chặng, 13 K, theo chương trình trường", "Grade 10, term 1: 4 units, 13 K stages, school curriculum"] },
+    { href: "#teach", t: ["Dạy học", "Teaching"], s: ["Sinh học IB SL và ESS IB HL", "Biology IB SL and ESS IB HL"] },
   ],
   footer: ["Viết tay bằng HTML, CSS, JavaScript cùng Claude Code · cập nhật 11/2026", "Hand-written in HTML, CSS and JavaScript with Claude Code · updated November 2026"],
   figure: ["Hình", "Fig."], openBook: ["Lật brochure", "Flip through the brochure"],
@@ -834,6 +865,7 @@ const UI = {
   studiesTitle: ["nghiên cứu đang tham gia", "ongoing studies"], qLabel: ["câu hỏi", "question"],
   alongsideTitle: ["song song với đó", "alongside"], moreDetails: ["chi tiết", "details"], figsWord: ["hình", "figures"], lessonsWord: ["bài", "lessons"], partsWord: ["phần", "parts"],
   kVisual: ["tương tác", "interactive"], kSlides: ["slides", "slides"], kCheat: ["cheat sheet", "cheat sheets"], kVideo: ["video", "video"], kSheets: ["phiếu bài tập", "worksheets"], unitN: ["Chặng", "Unit"], unitOpen: ["mở ↓", "open ↓"], unitClose: ["thu gọn ↑", "collapse ↑"],
+  essTopics: ["chủ đề", "topics"], essCheck: ["phải làm được", "by the end"], essMats: ["tài liệu", "materials"], essSoon: ["đang soạn", "in preparation"],
   openVisual: ["mở visual", "open visual"], none: ["chưa có", "not yet"],
   sheetNote: ["Phiếu bài tập là bản mình dịch từ phiếu của giáo viên ở trường, nên chỉ ghi tên.", "Worksheets are my translations of the school teacher's sheets, so only titles are listed."],
   privateNote: ["Các bài này viết cùng Claude; nếu link chưa mở được, nhắn mình để xin quyền xem.", "These lessons were written with Claude; if a link doesn't open, message me for access."],
@@ -990,13 +1022,28 @@ function unitHTML(u, i) {
       <span class="uh"><span class="o">${t(UI.unitOpen)}</span><span class="c">${t(UI.unitClose)}</span></span></button>
     <div class="upanel" id="up${i}" hidden>${ks.map(kRow).join("")}</div>`;
 }
+function essModule(m, i) {
+  const sep = `<span class="sep"> · </span>`, a = (u, l) => `<a href="${esc(u)}" target="_blank" rel="noopener">${t(l)}</a>`;
+  const mats = [m.slides && a(m.slides, UI.kSlides), m.practice && a(m.practice, UI.practiceLink)].filter(Boolean);
+  return `<button type="button" class="unit" data-unit="e${i}" aria-expanded="false" aria-controls="ep${i}">
+      <span class="uk">Module ${i}</span><span class="ut">${t(m.title)}</span>
+      <span class="uh"><span class="o">${t(UI.unitOpen)}</span><span class="c">${t(UI.unitClose)}</span></span></button>
+    <div class="upanel" id="ep${i}" hidden><dl class="mdl">
+      <dt>${t(UI.essTopics)}</dt><dd>${m.topics.map(esc).join(sep)}</dd>
+      <dt>${t(UI.essCheck)}</dt><dd>${t(m.check)}</dd>
+      <dt>${t(UI.essMats)}</dt><dd>${mats.length ? mats.join(sep) : `<span class="faint">${t(UI.essSoon)}</span>`}</dd></dl></div>`;
+}
+const subjHead = (x) => `<h3 class="subj">${t(x.title)}</h3><p class="intro" style="font-style:normal;color:var(--ink)"><b>${t(x.sub)}.</b> ${t(x.text)}</p>`;
 function tutorHTML() {
-  const T = ME.tutor;
-  return `<p class="intro" style="font-style:normal;color:var(--ink)"><b>${t(T.title)}.</b> ${t(T.text)}</p>
+  const T = ME.tutor, E = ME.ess;
+  return `<div class="subject">${subjHead(T)}
     ${T.terms.map((tm) => `<div class="term"><b class="t">${t(tm.name)}</b>
       <div class="flow">${tm.units.map(unitHTML).join("")}</div></div>`).join("")}
     <div class="term-next">${t(T.next)}</div>
-    <p class="note term-note">${t(UI.sheetNote)}</p>`;
+    <p class="note term-note">${t(UI.sheetNote)}</p></div>
+    <div class="subject">${subjHead(E)}
+    <div class="term"><div class="flow">${E.modules.map(essModule).join("")}</div></div>
+    <p class="note term-note">${t(UI.privateNote)}</p></div>`;
 }
 
 /* ---- 6. Học code (GitHub lấy trực tiếp khi mở trang) ---- */
