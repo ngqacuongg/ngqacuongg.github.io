@@ -52,6 +52,13 @@ Repo này là **trang cá nhân (portfolio, digital CV)** của Nguyễn Quốc 
 - Chương "Học code" (`ME.school`, `ME.build`) gọi GitHub API công khai lúc mở trang (`loadGitHub`) để lấy thời gian push của từng repo và 6 commit mới nhất của repo này, nên push xong là trang tự mới. Kết quả lưu tạm 30 phút ở khoá `portfolio-gh` vì API giới hạn 60 lần/giờ cho mỗi người xem. Repo môn học hay dự án mới thì thêm tay vào `ME.school` / `ME.build`.
 - `localStorage`: khoá `portfolio-theme` (`light` hoặc `dark`, mặc định sáng; hai trang visual cũng đọc khoá này), `portfolio-lib` (khoá thư viện riêng), `portfolio-lang` (vi/en) và `portfolio-gh` (bộ đệm GitHub).
 
+## Bảo mật (từ 24/12/2026)
+
+- `index.html` và `cv/index.html` có thẻ `Content-Security-Policy`. Trang chính chỉ được tải từ chính nó, Google Fonts (`fonts.googleapis.com`, `fonts.gstatic.com`) và gọi `api.github.com`; CV không chạy script. Thêm font, ảnh, script hay API từ nơi khác thì phải thêm host đó vào CSP, nếu không trình duyệt sẽ chặn. Kiểm tra bằng console (lỗi "Refused to load…").
+- File trong thư viện riêng mở bằng Blob URL nên chịu cùng CSP với trang (trang bài học HTML vẫn chạy script nội tuyến và font Google).
+- Nhánh `main` có ruleset `protect-main`: cấm xoá nhánh và cấm force push. Lần nào cần viết lại lịch sử (như xoá file khỏi lịch sử) thì tạm tắt ruleset trên GitHub, làm xong bật lại.
+- Wiki và Projects đã tắt; Actions chỉ cho action của GitHub, token workflow chỉ đọc.
+
 ## Cách làm việc với người dùng
 
 - Trả lời bằng **tiếng Việt**. Code, tên file và commit message có thể dùng tiếng Anh.
