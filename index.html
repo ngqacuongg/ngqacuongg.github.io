@@ -172,6 +172,17 @@
   .unit[aria-expanded="true"] .uh .c { display: inline; }
   .upanel { grid-column: 1 / -1; border: 1px solid var(--rule); border-radius: var(--radius); padding: var(--s1) var(--s4); }
   .upanel[hidden] { display: none; }
+  .usum { margin: var(--s3) 0 var(--s2); }
+  .locked { color: var(--faint); white-space: nowrap; }
+  .locked::before { content: ""; display: inline-block; width: .62em; height: .78em; margin-right: .3em; vertical-align: -.05em; background: currentColor;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 13'%3E%3Cpath d='M2 5V3.5a3 3 0 0 1 6 0V5h1a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H1a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1.4 0h3.2V3.5a1.6 1.6 0 0 0-3.2 0z'/%3E%3C/svg%3E") no-repeat center / contain;
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 13'%3E%3Cpath d='M2 5V3.5a3 3 0 0 1 6 0V5h1a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H1a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1.4 0h3.2V3.5a1.6 1.6 0 0 0-3.2 0z'/%3E%3C/svg%3E") no-repeat center / contain; }
+  #libDlg { border: 1px solid var(--rule-2); border-radius: var(--radius); padding: var(--s5); background: var(--bg, #fff); color: var(--ink); max-width: 360px; width: calc(100% - 32px); }
+  #libDlg h3 { margin: 0 0 var(--s2); }
+  #libDlg input { width: 100%; font: inherit; padding: 10px 12px; border: 1px solid var(--rule-2); border-radius: 8px; background: transparent; color: inherit; margin-top: var(--s2); }
+  .libact { display: flex; gap: var(--s2); margin-top: var(--s3); }
+  .libact button { font: 15px var(--sans); padding: 8px 16px; border-radius: 8px; border: 1px solid var(--rule-2); background: transparent; color: var(--ink); cursor: pointer; }
+  .libact button[type=submit] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
   .krow { border-bottom: 1px solid var(--rule); } .krow:last-child { border-bottom: 0; }
   .krow summary { display: flex; align-items: baseline; gap: var(--s3); padding: var(--s3) 0; cursor: pointer; list-style: none; font: 15.5px var(--sans); }
   .krow summary::-webkit-details-marker { display: none; }
@@ -355,7 +366,10 @@
     <main id="main"></main>
   </div>
 </div>
-<footer data-t="footer"></footer>
+<footer><span data-t="footer"></span> · <button type="button" class="textbtn" id="libBtn"></button></footer>
+<dialog id="libDlg"><form id="libForm"><h3 id="libTitle"></h3><p id="libAsk" class="note"></p>
+  <input type="password" id="libPass" autocomplete="current-password" required aria-labelledby="libAsk">
+  <div class="libact"><button type="submit" id="libGo"></button><button type="button" id="libCancel"></button></div><p id="libMsg" class="note" role="status"></p></form></dialog>
 
 <dialog id="galDlg"><div id="galBox"></div></dialog>
 <dialog id="vidDlg"><video id="vidPlayer" controls playsinline preload="none"></video><button class="icon-btn vid-close" data-vclose aria-label="Close">✕</button></dialog>
@@ -543,19 +557,19 @@ const ME = {
     text: ["Kế hoạch 19 tuần, bảy module. Mình tự học trước học sinh một tuần; mỗi module có một việc phải làm được trước khi đi tiếp, và cuối khoá là đề Paper 1, Paper 2 bấm giờ.",
            "A 19-week plan in seven modules. I study each topic a week ahead of my student; every module ends in one thing to be able to do before moving on, and the course closes with timed Paper 1 and Paper 2 practice."],
     modules: [
-      { title: ["Luật chơi", "Rules of the game"], topics: ["Exam structure: Paper 1, Paper 2, IA", "Command terms: outline, explain, evaluate", "Markbands"],
-        check: ["Phân biệt được outline, explain và evaluate", "Tell outline, explain and evaluate apart"], slides: "https://claude.ai/artifact/PfVKaCWRJCRyQGDJsCsDpp" },
-      { title: ["Nền tảng", "Foundation"], topics: ["1.1 Perspectives", "1.2 Systems", "1.3 Sustainability", "HL.b Environmental economics", "HL.c Environmental ethics"],
-        check: ["Vẽ được sơ đồ hệ thống của một hồ nước", "Draw a systems diagram of a lake"], slides: "https://claude.ai/artifact/FzUDpueeaQzLw6be8iDgNC", practice: "https://claude.ai/artifact/DuDDTVwmTUwMBJW7YBYMXB" },
-      { title: ["Sinh thái", "Ecology"], topics: ["2.3 Biogeochemical cycles", "2.4 Climate and biomes", "2.5 Zonation, succession and change"],
-        check: ["Giải thích diễn thế bằng thay đổi NPP và sinh khối", "Explain succession through changes in NPP and biomass"], slides: "https://claude.ai/artifact/SpSDab2ughEWU5aewxAy2R", practice: "https://claude.ai/artifact/EaQnzZ2M3H7tmC8jyq4Y3m" },
-      { title: ["Đa dạng sinh học", "Biodiversity"], topics: ["3.1 Biodiversity and evolution", "3.2 Human impact on biodiversity", "3.3 Conservation and regeneration", "HL.a Environmental law"],
-        check: ["So sánh ba mức đa dạng, tính chỉ số Simpson", "Compare three levels of diversity; use Simpson's index"], slides: "https://claude.ai/artifact/KMkQhxyXHgyR5dRJWc47pd", practice: "https://claude.ai/artifact/MhcEJxwdyxYEjpdkKnnJjo" },
-      { title: ["Nước và đất", "Water and land"], topics: ["4.1 Water systems", "4.2 Water access, use and security", "4.3 Aquatic food production", "4.4 Water pollution", "5.1 Soil", "5.2 Agriculture and food"],
-        check: ["Vẽ vòng phản hồi dương của phú dưỡng", "Draw the positive feedback loop of eutrophication"], slides: "https://claude.ai/artifact/RKAKW8KpaJXrE4aY7zUfED", practice: "https://claude.ai/artifact/Fa5J5Qv6q8m8k8YcdcRQCN" },
-      { title: ["Khí quyển, tài nguyên, con người", "Atmosphere, resources, people"], topics: ["6.1 The atmosphere", "6.2 Climate change: causes and impacts", "6.3 Mitigation and adaptation", "6.4 Stratospheric ozone", "7.1 Natural resources", "7.2 Energy sources", "7.3 Solid waste", "8.1 Human populations", "8.2 Urban systems", "8.3 Urban air pollution"],
+      { sum: ["Cấu trúc đề HL, các command term và thang điểm, để biết mỗi câu hỏi đang đòi gì trước khi học nội dung.", "The HL exam structure, command terms and markbands, so every question's demand is clear before any content."], title: ["Luật chơi", "Rules of the game"], topics: ["Exam structure: Paper 1, Paper 2, IA", "Command terms: outline, explain, evaluate", "Markbands"],
+        check: ["Phân biệt được outline, explain và evaluate", "Tell outline, explain and evaluate apart"], slides: "@128187bbf5" },
+      { sum: ["Ba trụ cột của môn: góc nhìn môi trường, tư duy hệ thống (kho, dòng, phản hồi) và bền vững, cùng kinh tế và đạo đức môi trường của HL.", "The three pillars of the course: environmental perspectives, systems thinking (stores, flows, feedback) and sustainability, plus HL environmental economics and ethics."], title: ["Nền tảng", "Foundation"], topics: ["1.1 Perspectives", "1.2 Systems", "1.3 Sustainability", "HL.b Environmental economics", "HL.c Environmental ethics"],
+        check: ["Vẽ được sơ đồ hệ thống của một hồ nước", "Draw a systems diagram of a lake"], slides: "@e490a3f7b3", practice: "@264875e89b" },
+      { sum: ["Hệ sinh thái vận hành ra sao: quần thể và cách lấy mẫu, dòng năng lượng và tích tụ sinh học, chu trình vật chất, khí hậu và biome, diễn thế.", "How ecosystems work: populations and sampling, energy flow and biomagnification, nutrient cycles, climate and biomes, succession."], title: ["Sinh thái", "Ecology"], topics: ["2.3 Biogeochemical cycles", "2.4 Climate and biomes", "2.5 Zonation, succession and change"],
+        check: ["Giải thích diễn thế bằng thay đổi NPP và sinh khối", "Explain succession through changes in NPP and biomass"], slides: "@103b46a35a", practice: "@a5220feec3" },
+      { sum: ["Đa dạng sinh học ở ba mức, con người làm mất nó thế nào, và cách giữ lại: chỉ số Simpson, thiết kế khu bảo tồn, luật môi trường.", "Biodiversity at three levels, how humans erode it, and how to keep it: Simpson's index, reserve design, environmental law."], title: ["Đa dạng sinh học", "Biodiversity"], topics: ["3.1 Biodiversity and evolution", "3.2 Human impact on biodiversity", "3.3 Conservation and regeneration", "HL.a Environmental law"],
+        check: ["So sánh ba mức đa dạng, tính chỉ số Simpson", "Compare three levels of diversity; use Simpson's index"], slides: "@c4c5840b3b", practice: "@b194353135" },
+      { sum: ["Hệ thống nước và an ninh nước, đánh bắt và sản lượng bền vững tối đa, ô nhiễm và phú dưỡng; sau đó tới đất và nông nghiệp.", "Water systems and water security, fisheries and maximum sustainable yield, pollution and eutrophication; then soil and agriculture."], title: ["Nước và đất", "Water and land"], topics: ["4.1 Water systems", "4.2 Water access, use and security", "4.3 Aquatic food production", "4.4 Water pollution", "5.1 Soil", "5.2 Agriculture and food"],
+        check: ["Vẽ vòng phản hồi dương của phú dưỡng", "Draw the positive feedback loop of eutrophication"], slides: "@5fdbfa1830", practice: "@f321536664" },
+      { sum: ["Khí quyển và biến đổi khí hậu, tầng ozone, tài nguyên và năng lượng, chất thải rắn, dân số và đô thị.", "The atmosphere and climate change, stratospheric ozone, resources and energy, solid waste, population and cities."], title: ["Khí quyển, tài nguyên, con người", "Atmosphere, resources, people"], topics: ["6.1 The atmosphere", "6.2 Climate change: causes and impacts", "6.3 Mitigation and adaptation", "6.4 Stratospheric ozone", "7.1 Natural resources", "7.2 Energy sources", "7.3 Solid waste", "8.1 Human populations", "8.2 Urban systems", "8.3 Urban air pollution"],
         check: ["Đánh giá một lựa chọn năng lượng qua ba góc nhìn", "Evaluate one energy choice through three lenses"] },
-      { title: ["Luyện đề", "Exam practice"], topics: ["Paper 1 HL, timed", "Paper 2 HL, timed", "Fixing the last weak points"],
+      { sum: ["Làm đề Paper 1 và Paper 2 HL có bấm giờ, tự chấm theo markband và sửa những lỗi còn lại.", "Timed HL Paper 1 and Paper 2, self-marked against the markbands, then fixing what is still wrong."], title: ["Luyện đề", "Exam practice"], topics: ["Paper 1 HL, timed", "Paper 2 HL, timed", "Fixing the last weak points"],
         check: ["Sửa xong năm lỗi cuối cùng từ hai đề thử", "Fix the last five mistakes from two mock papers"] },
     ],
   },
@@ -573,10 +587,10 @@ const ME = {
         sum: ["Kì 1 có 13 stage K. Mình gộp thành bốn chặng theo đúng thứ tự dạy ở trường: hiểu nhiễm sắc thể và phân bào trước, rồi tới gen và Mendel, các quy luật di truyền, và cuối cùng là áp dụng vào gia đình.",
               "Term 1 has 13 K stages. I group them into four units in the order the school teaches: chromosomes and cell division first, then genes and Mendel, the laws of inheritance, and finally applying it to families."],
         units: [
-          { ks: [1, 4], title: ["Nhiễm sắc thể và phân bào", "Chromosomes and cell division"] },
-          { ks: [5, 7], title: ["Giới tính, gen và Mendel", "Sex, genes and Mendel"] },
-          { ks: [8, 10], title: ["Các quy luật di truyền", "The laws of inheritance"] },
-          { ks: [11, 13], title: ["Di truyền trong gia đình", "Genetics in families"] },
+          { ks: [1, 4], title: ["Nhiễm sắc thể và phân bào", "Chromosomes and cell division"], sum: ["Từ nhân tế bào tới nhiễm sắc thể, DNA và gen; nguyên phân để cơ thể lớn lên, giảm phân để tạo giao tử, và vì sao con cái không giống hệt bố mẹ.", "From the nucleus to chromosomes, DNA and genes; mitosis for growth, meiosis for gametes, and why children are never exact copies of their parents."] },
+          { ks: [5, 7], title: ["Giới tính, gen và Mendel", "Sex, genes and Mendel"], sum: ["Nhiễm sắc thể giới tính quyết định trai hay gái, các khái niệm gen, alen, kiểu gen, kiểu hình, và phép lai đầu tiên của Mendel cho F₁ đồng tính.", "How sex chromosomes decide boy or girl, the vocabulary of gene, allele, genotype and phenotype, and Mendel's first cross with its uniform F₁."] },
+          { ks: [8, 10], title: ["Các quy luật di truyền", "The laws of inheritance"], sum: ["Quy luật phân li và phân li độc lập qua bảng Punnett một và hai tính trạng, rồi những trường hợp trội không hoàn toàn và đồng trội.", "Segregation and independent assortment through one- and two-trait Punnett squares, then incomplete dominance and codominance."] },
+          { ks: [11, 13], title: ["Di truyền trong gia đình", "Genetics in families"], sum: ["Đọc phả hệ để tìm kiểu di truyền, nhóm máu ABO và Rh, và vận dụng mọi quy luật đã học vào ví dụ mới.", "Reading pedigrees to find the mode of inheritance, ABO and Rh blood groups, and applying every law so far to new examples."] },
         ] },
     ],
     next: ["Kì 2 · sẽ là một bản tổng hợp mới khi kì học bắt đầu", "Term 2 · a new summary once the term starts"],
@@ -597,75 +611,35 @@ const ME = {
       ["Vận dụng di truyền vào ví dụ mới", "Applying genetics to new examples"],
     ],
     // Visual tương tác: bản sao của artifact bài học, đặt trong portfolio/lessons; mỗi K mở thẳng phần #kN
-    lessons: [{ ks: [1, 4], url: "lessons/visual-genetics-k1-k4.html" }, { ks: [5, 13], url: "lessons/visual-genetics-k5-k13.html" }],
+    lessons: [{ ks: [1, 4], url: "@9db3cdcfdc" }, { ks: [5, 13], url: "@84d2ed32be" }],
     tools: ["Zoom from cell to gene · karyogram", "Mitosis, stage by stage", "Meiosis, stage by stage · flip a pair", "Compare table · crossing-over",
             "Fertilisation simulator · X-linked cross", "Allele switcher · environment", "Cross builder", "Grow offspring of Aa × Aa",
             "Dihybrid cross builder", "Dominant, intermediate or codominant", "Pedigree detective", "Blood group calculator · parent puzzle",
             "Mystery plant · sample size"],
     // Slides và cheat sheet là PDF trong portfolio/media (xuất từ PowerPoint/Word), mở được ngay không cần quyền
     slides: [
-      { ks: [1, 4], name: ["Slides K1–K4", "Slides K1–K4"], url: "media/slides-genetics-k1-k4.pdf" },
-      { ks: [5, 7], name: ["Slides K5–K7", "Slides K5–K7"], url: "media/slides-genetics-k5-k7.pdf" },
-      { ks: [8, 10], name: ["Slides K8–K10", "Slides K8–K10"], url: "media/slides-genetics-k8-k10.pdf" },
-      { ks: [11, 13], name: ["Slides K11–K13", "Slides K11–K13"], url: "media/slides-genetics-k11-k13.pdf" },
+      { ks: [1, 4], name: ["Slides K1–K4", "Slides K1–K4"], url: "@bf6999dc52" },
+      { ks: [5, 7], name: ["Slides K5–K7", "Slides K5–K7"], url: "@b8c44a2ab1" },
+      { ks: [8, 10], name: ["Slides K8–K10", "Slides K8–K10"], url: "@fce1f58462" },
+      { ks: [11, 13], name: ["Slides K11–K13", "Slides K11–K13"], url: "@5e344aed6f" },
     ],
     cheats: [
-      { ks: [1, 4], name: ["Cheat sheet K1–K4 · Anh–Việt", "Cheat sheet K1–K4 · EN–VI"], url: "media/cheatsheet-genetics-k1-k4-en-vi.pdf" },
-      { ks: [1, 4], name: ["Cheat sheet K1–K4 · Anh–Đức", "Cheat sheet K1–K4 · EN–DE"], url: "media/cheatsheet-genetics-k1-k4-en-de.pdf" },
-      { ks: [5, 7], name: ["Cheat sheet K5–K7 · Anh–Việt", "Cheat sheet K5–K7 · EN–VI"], url: "media/cheatsheet-genetics-k5-k7-en-vi.pdf" },
-      { ks: [5, 7], name: ["Cheat sheet K5–K7 · Anh–Đức", "Cheat sheet K5–K7 · EN–DE"], url: "media/cheatsheet-genetics-k5-k7-en-de.pdf" },
-      { ks: [8, 10], name: ["Cheat sheet K8–K10 · Anh–Việt", "Cheat sheet K8–K10 · EN–VI"], url: "media/cheatsheet-genetics-k8-k10-en-vi.pdf" },
-      { ks: [8, 10], name: ["Cheat sheet K8–K10 · Anh–Đức", "Cheat sheet K8–K10 · EN–DE"], url: "media/cheatsheet-genetics-k8-k10-en-de.pdf" },
-      { ks: [11, 13], name: ["Cheat sheet K11–K13 · Anh–Việt", "Cheat sheet K11–K13 · EN–VI"], url: "media/cheatsheet-genetics-k11-k13-en-vi.pdf" },
-      { ks: [11, 13], name: ["Cheat sheet K11–K13 · Anh–Đức", "Cheat sheet K11–K13 · EN–DE"], url: "media/cheatsheet-genetics-k11-k13-en-de.pdf" },
+      { ks: [1, 4], name: ["Cheat sheet K1–K4 · Anh–Việt", "Cheat sheet K1–K4 · EN–VI"], url: "@dac0e73d91" },
+      { ks: [1, 4], name: ["Cheat sheet K1–K4 · Anh–Đức", "Cheat sheet K1–K4 · EN–DE"], url: "@2749381af9" },
+      { ks: [5, 7], name: ["Cheat sheet K5–K7 · Anh–Việt", "Cheat sheet K5–K7 · EN–VI"], url: "@ed6d09e3f4" },
+      { ks: [5, 7], name: ["Cheat sheet K5–K7 · Anh–Đức", "Cheat sheet K5–K7 · EN–DE"], url: "@cbcae5b679" },
+      { ks: [8, 10], name: ["Cheat sheet K8–K10 · Anh–Việt", "Cheat sheet K8–K10 · EN–VI"], url: "@89c0b0549b" },
+      { ks: [8, 10], name: ["Cheat sheet K8–K10 · Anh–Đức", "Cheat sheet K8–K10 · EN–DE"], url: "@d24bb5108a" },
+      { ks: [11, 13], name: ["Cheat sheet K11–K13 · Anh–Việt", "Cheat sheet K11–K13 · EN–VI"], url: "@ab2c42ccec" },
+      { ks: [11, 13], name: ["Cheat sheet K11–K13 · Anh–Đức", "Cheat sheet K11–K13 · EN–DE"], url: "@eba35b89ea" },
     ],
     videos: [
-      { ks: [1, 4], name: ["Video K1–K4 · Chromosomes and Cell Division", "Video K1–K4 · Chromosomes and Cell Division"], src: "media/video-genetics-k1-k4.mp4", poster: "media/video-genetics-k1-k4-cover.jpg" },
-      { ks: [5, 7], name: ["Video K5–K7 · Boy or girl? Purple or white?", "Video K5–K7 · Boy or girl? Purple or white?"], src: "media/video-genetics-k5-k7.mp4", poster: "media/video-genetics-k5-k7-cover.jpg" },
-      { ks: [8, 10], name: ["Video K8–K10 · Where did white go?", "Video K8–K10 · Where did white go?"], src: "media/video-genetics-k8-k10.mp4", poster: "media/video-genetics-k8-k10-cover.jpg" },
-      { ks: [11, 13], name: ["Video K11–K13 · Genetics in families", "Video K11–K13 · Genetics in families"], src: "media/video-genetics-k11-k13.mp4", poster: "media/video-genetics-k11-k13-cover.jpg" },
+      { ks: [1, 4], name: ["Video K1–K4 · Chromosomes and Cell Division", "Video K1–K4 · Chromosomes and Cell Division"], src: "@ce00ac7521" },
+      { ks: [5, 7], name: ["Video K5–K7 · Boy or girl? Purple or white?", "Video K5–K7 · Boy or girl? Purple or white?"], src: "@b66df3458b" },
+      { ks: [8, 10], name: ["Video K8–K10 · Where did white go?", "Video K8–K10 · Where did white go?"], src: "@dd7c1c11e9" },
+      { ks: [11, 13], name: ["Video K11–K13 · Genetics in families", "Video K11–K13 · Genetics in families"], src: "@af42ffa02a" },
     ],
-    worksheets: [
-      "From the nucleus to the chromosome, DNA and gene",
-      "Packaging DNA, copying it, and passing it on safely",
-      "Telling autosomes and sex chromosomes apart",
-      "The cell cycle, mitosis, and why they matter for growth and renewal",
-      "Prophase, metaphase, anaphase, telophase and cytokinesis",
-      "DNA replication, chromatid separation and keeping the chromosome set",
-      "Meiosis, homologous chromosomes and chromosome sets",
-      "Meiosis I, meiosis II and halving the chromosome set",
-      "Oogenesis and spermatogenesis — two ways of making gametes",
-      "Comparing mitosis and meiosis",
-      "Why does meiosis create genetic variety?",
-      "Explaining crossing-over",
-      "Explaining sex determination in humans",
-      "Possible chromosome combinations and probabilities",
-      "Investigating an X-linked recessive example",
-      "Gene, allele, genotype and phenotype",
-      "From parents to offspring — a dominant–recessive cross",
-      "Same genotype, different phenotypes — environment and the reaction norm",
-      "Mendel's peas and the first filial generation",
-      "Why the F₁ is uniform — a cross diagram for homozygous parents",
-      "From plant crosses to testable rules — Mendel's method",
-      "Why do traits reappear? — the law of segregation",
-      "Two levels of analysis — genotype and phenotype ratios",
-      "From one offspring to several — product and sum rule",
-      "New combinations of traits — the law of independent assortment",
-      "Applying Mendel's laws to a new example",
-      "Evaluating two loci at once — the dihybrid cross",
-      "The expression of heterozygotes — incomplete dominance",
-      "From genotype to a testable prediction — intermediate crosses",
-      "Two expressions at once — codominance and the ABO blood groups",
-      "From crosses to family relationships — reading a pedigree",
-      "Translating phenotypes into possible genotypes — autosomal pedigrees",
-      "From gene product to disease — cystic fibrosis and haemophilia A",
-      "Why people have different blood groups — ABO genotypes and codominance",
-      "From genotypes to probabilities — ABO cross diagrams",
-      "ABO and RhD describe different traits — the Rhesus factor",
-      "Applying inheritance to new examples — terms and cross diagrams",
-      "Deducing unknown genotypes — test crosses and two loci",
-      "Comparing data with predictions and judging the scope of a model",
-    ],
+    worksheets: "@worksheets-bio",
   },
   learn: [
     { who: ["Tự học", "Self-study"],
@@ -674,14 +648,14 @@ const ME = {
              "Self-study to do my part well in a group project on MASLD and ischaemic stroke prognosis at 175 Military Hospital: from innate immunity, the inflammasome, microglia and the blood–brain barrier, to inflammation after stroke and the liver–brain axis, ending with how to frame a research question."],
       art: "img/illus-selfstudy-masld.svg",
       lessons: [
-        { n: 1, title: ["Miễn dịch bẩm sinh: từ LPS tới NF-κB", "Innate immunity: from LPS to NF-κB"], lesson: "https://claude.ai/artifact/QAopkfcpdrVAEqavVu83zi", practice: "https://claude.ai/artifact/PApZ1SzUfNNQTvb6ndqH37", video: "media/video-masld-l1.mp4" },
-        { n: 2, title: ["Inflammasome NLRP3", "The NLRP3 inflammasome"], lesson: "https://claude.ai/artifact/6bZNCLacbkeaYy7h49qnhQ", practice: "https://claude.ai/artifact/PntzafLdz15ahauLS1C2BT", video: "media/video-masld-l2.mp4" },
-        { n: 3, title: ["Microglia, astrocyte và hàng rào máu–não", "Microglia, astrocytes and the blood–brain barrier"], lesson: "https://claude.ai/artifact/3SU8WtXF7P1hAnVyQunR8z", practice: "https://claude.ai/artifact/MGDMYECM5yLn86i1oNk79F", video: "media/video-masld-l3.mp4" },
-        { n: 4, title: ["Viêm sau đột quỵ thiếu máu não", "Inflammation after ischaemic stroke"], lesson: "https://claude.ai/artifact/U1QANDLdjXABmQvEdq28Y3", practice: "https://claude.ai/artifact/84uU8LjUU7myNSVjqzZZaM", video: "media/video-masld-l4.mp4" },
-        { n: 5, title: ["Trục gan–não và MASLD", "The liver–brain axis and MASLD"], lesson: "https://claude.ai/artifact/Hwu5rzggvz7Euq1EGVHSLA", practice: "https://claude.ai/artifact/ND7DnXPRK3m31j6sGHwPTX", video: "media/video-masld-l5.mp4" },
-        { n: 6, title: ["Trục ruột–não và serotonin", "The gut–brain axis and serotonin"], lesson: "https://claude.ai/artifact/AY1hAxYBZ4yCpyFW5YYQX7", practice: "https://claude.ai/artifact/9jB2wzcMJksmJWAHm1FgVV", video: "media/video-masld-l6.mp4" },
-        { n: 7, title: ["Viêm và tâm thần", "Inflammation and psychiatry"], lesson: "https://claude.ai/artifact/UCtHAzcYtvohMp3PdRAsJX", practice: "https://claude.ai/artifact/ErkrfchxXMbkkTZAgVrKMT", video: "media/video-masld-l7.mp4" },
-        { n: 8, title: ["Capstone: biomarker, nhân quả, câu hỏi nghiên cứu", "Capstone: biomarkers, causality, a research question"], lesson: "https://claude.ai/artifact/JjwA654FQxfi9vsj7LLw2n", practice: "https://claude.ai/artifact/SuSFiqjrwBgWKEE5EyyBk6", video: "media/video-masld-l8.mp4" },
+        { n: 1, title: ["Miễn dịch bẩm sinh: từ LPS tới NF-κB", "Innate immunity: from LPS to NF-κB"], lesson: "@9fe566acdc", practice: "@c91b3939f1", video: "@d45cb0f165" },
+        { n: 2, title: ["Inflammasome NLRP3", "The NLRP3 inflammasome"], lesson: "@627d5b9fce", practice: "@8a4a8b8bd0", video: "@cd526e4b4e" },
+        { n: 3, title: ["Microglia, astrocyte và hàng rào máu–não", "Microglia, astrocytes and the blood–brain barrier"], lesson: "@d8ecdc5879", practice: "@e98d2b2212", video: "@fc94bf3557" },
+        { n: 4, title: ["Viêm sau đột quỵ thiếu máu não", "Inflammation after ischaemic stroke"], lesson: "@af21f4e2d2", practice: "@ca750fccf0", video: "@8d53c5207d" },
+        { n: 5, title: ["Trục gan–não và MASLD", "The liver–brain axis and MASLD"], lesson: "@58b04bf4e7", practice: "@aa2403fba3", video: "@0c5f4ff75e" },
+        { n: 6, title: ["Trục ruột–não và serotonin", "The gut–brain axis and serotonin"], lesson: "@1755da36c8", practice: "@8fdd6e5fb8", video: "@485da87381" },
+        { n: 7, title: ["Viêm và tâm thần", "Inflammation and psychiatry"], lesson: "@0f8039db72", practice: "@2421e797a3", video: "@8f84747956" },
+        { n: 8, title: ["Capstone: biomarker, nhân quả, câu hỏi nghiên cứu", "Capstone: biomarkers, causality, a research question"], lesson: "@df55cb0219", practice: "@56b0e3c896", video: "@d975a4121e" },
       ] },
     { who: ["Tự học", "Self-study"],
       title: ["Trục ruột–não: 36 tuần từ vi sinh tới não", "The gut–brain axis: 36 weeks from microbes to brain"],
@@ -689,21 +663,21 @@ const ME = {
              "My own self-study project over 36 weeks: the neuroscience and microbiology at both ends of the axis, the signalling routes (endocrine, metabolite, vagal, immune), experimental tools, clinical work and nutrition, statistics and microbiome data, then a short review to pull it together. Every claim carries an evidence label, and every few weeks a checkpoint tests the whole picture. Currently in week 3."],
       art: "img/illus-selfstudy-gutbrain.svg",
       lessons: [
-        { n: 1, title: ["Hệ vi sinh vật ruột: sinh thái và cấu trúc", "The gut microbiome: ecology and structure"], lesson: "https://claude.ai/artifact/PfxKDE4d5AHFT26o3KNLAt", practice: "https://claude.ai/artifact/R2VgbvWzgCPZGUNiNdiwuD" },
-        { n: 2, title: ["Phương pháp nghiên cứu vi sinh", "Methods in microbiome research"], lesson: ["https://claude.ai/artifact/NknpQ1Bk55peRhbrwiCBUg", "https://claude.ai/artifact/LKfDtJRggAWzYTxMrobuCD"], practice: ["https://claude.ai/artifact/CABX3NjKRPmrQ7X1voqeHN", "https://claude.ai/artifact/4HGPhDWR2AyWNFxD2wwFoo"] },
-        { n: 3, title: ["Nền thần kinh học cho trục ruột–não", "Neuroscience foundations for the gut–brain axis"], lesson: "https://claude.ai/artifact/1gy22J2Wnnj3ysNmmEFLCa", practice: "https://claude.ai/artifact/8AMYnnSLJ1FhUErC4ERPcq" },
-        { n: 4, title: ["Vi sinh học cho người làm thần kinh", "Microbiology for neuroscientists"], lesson: "https://claude.ai/artifact/BjrLHZsFK2JBDrmmokgJME", practice: "https://claude.ai/artifact/KYmEX1fr2cn3vJgRG1kSTG" },
-        { n: 5, title: ["Giải phẫu vùng não đích và trục HPA", "Target brain regions and the HPA axis"], lesson: "https://claude.ai/artifact/CGHRpYRncWrhi2rEhJ7fJf", practice: "https://claude.ai/artifact/R8wyPCDz2dGLZwxTVsjxDZ" },
-        { n: 6, title: ["Sinh lý ruột: hàng rào, nội tiết và miễn dịch", "Gut physiology: barrier, hormones and immunity"], lesson: "https://claude.ai/artifact/W4kRY2WuWWzyNWPETrK16T", practice: "https://claude.ai/artifact/JHhKyoH6YMdDa142by9GE4" },
-        { n: 7, title: ["Kiểm tra tổng hợp 1: hai đầu của trục", "Checkpoint 1: both ends of the axis"], lesson: "https://claude.ai/artifact/Upy1uTWKF9MJ3N69m3XsBo", practice: "https://claude.ai/artifact/2ya9jqZREHcksucML9fkzi" },
-        { n: 8, title: ["Con đường nội tiết: vi sinh và trục HPA", "The endocrine route: microbes and the HPA axis"], lesson: "https://claude.ai/artifact/9MBMmWT5JBMcdWpVckYdKZ", practice: "https://claude.ai/artifact/JuiehkSPi6f4n5bDj57hq7" },
+        { n: 1, title: ["Hệ vi sinh vật ruột: sinh thái và cấu trúc", "The gut microbiome: ecology and structure"], lesson: "@4c997d1b3a", practice: "@9cc6f9dce6" },
+        { n: 2, title: ["Phương pháp nghiên cứu vi sinh", "Methods in microbiome research"], lesson: ["@ecc2d5cea8", "@5cc23cd4ed"], practice: ["@be639ccd88", "@b918f5b382"] },
+        { n: 3, title: ["Nền thần kinh học cho trục ruột–não", "Neuroscience foundations for the gut–brain axis"], lesson: "@027ed6dae7", practice: "@9c55bdb231" },
+        { n: 4, title: ["Vi sinh học cho người làm thần kinh", "Microbiology for neuroscientists"], lesson: "@b76b3814a2", practice: "@556ae47196" },
+        { n: 5, title: ["Giải phẫu vùng não đích và trục HPA", "Target brain regions and the HPA axis"], lesson: "@bb5f8938b8", practice: "@802e7a2c0c" },
+        { n: 6, title: ["Sinh lý ruột: hàng rào, nội tiết và miễn dịch", "Gut physiology: barrier, hormones and immunity"], lesson: "@b92243cad8", practice: "@31f4b8ac05" },
+        { n: 7, title: ["Kiểm tra tổng hợp 1: hai đầu của trục", "Checkpoint 1: both ends of the axis"], lesson: "@f981369d4e", practice: "@ed29510e98" },
+        { n: 8, title: ["Con đường nội tiết: vi sinh và trục HPA", "The endocrine route: microbes and the HPA axis"], lesson: "@6ae64995a1", practice: "@c58920d1f8" },
       ] },
     { who: ["Tự học", "Self-study"],
       title: ["Network Spreading: protein lan kiểu prion", "Network Spreading: prion-like protein spread"],
       text: ["Protein bệnh lý lan trong não theo mạng kết nối thế nào? Mình học mô hình Network Diffusion và tự chạy thử trên trang thực hành.", "How do pathological proteins spread along brain networks? I studied the Network Diffusion Model and tried it on a practice page."],
       art: "img/illus-selfstudy-network.svg",
       lessons: [
-        { n: 1, title: ["Protein lan kiểu prion và Network Diffusion Model", "Prion-like spread and the Network Diffusion Model"], lesson: "https://claude.ai/artifact/5znsrfs9yM4Ns2qyuVWB3P", practice: "https://claude.ai/artifact/KUqeE5ghvZVHBpDvLtCCnB", video: "media/video-network-l1.mp4" },
+        { n: 1, title: ["Protein lan kiểu prion và Network Diffusion Model", "Prion-like spread and the Network Diffusion Model"], lesson: "@96fcfb739a", practice: "@736ee163eb", video: "@46fb2bd670" },
       ] },
     { who: ["Tự học", "Self-study"],
       title: ["Công nghệ sữa: từ thành phần tới quy trình", "Dairy technology: from composition to processing"],
@@ -717,38 +691,38 @@ const ME = {
       ],
       art: "img/illus-selfstudy-dairy.svg",
       lessons: [
-        { n: 1, title: ["Sữa là gì về mặt sinh học", "What milk is, biologically"], lesson: "https://claude.ai/artifact/NrHjX9prTVpTooQQHUP1M4", practice: "https://claude.ai/artifact/4pT3Xm7NR6n5sPvJWmK9JT", video: "media/video-dairy-l1.mp4" },
-        { n: 2, title: ["Hệ keo của sữa", "Milk as a colloid"], lesson: "https://claude.ai/artifact/KLRmiNzsgz5KYDejbHhA3u", practice: "https://claude.ai/artifact/YLWCcQFoqRPyTGkAnpZ6Bj", video: "media/video-dairy-l2.mp4" },
-        { n: 3, title: ["Lactose và lactase", "Lactose and lactase"], lesson: "https://claude.ai/artifact/KfW7AKE9mrfJQCMk1aZZ9k", practice: "https://claude.ai/artifact/C6tCXmtiGr73THASzALQrz", video: "media/video-dairy-l3.mp4" },
-        { n: 4, title: ["Chất béo sữa và MFGM", "Milk fat and the MFGM"], lesson: "https://claude.ai/artifact/DpkARXykbYGjwYJgAmr4sS", practice: "https://claude.ai/artifact/NUAsrxUoBLfq9X4fXKJmUC", video: "media/video-dairy-l4.mp4" },
-        { n: 5, title: ["Casein và whey", "Casein and whey"], lesson: "https://claude.ai/artifact/4S5KFYhUxiwtyBk2TpGXue", practice: "https://claude.ai/artifact/QNWnVHVyvXAfFDXWVYV8Tn", video: "media/video-dairy-l5.mp4" },
-        { n: 6, title: ["Khoáng, vitamin, enzyme bản địa", "Minerals, vitamins and native enzymes"], lesson: "https://claude.ai/artifact/GXWZ1XHGHbyy3fRc1f9u8N", practice: "https://claude.ai/artifact/1k1PPAkWBCTJ9odCZcGfaH", video: "media/video-dairy-l6.mp4" },
-        { n: 7, title: ["Oligosaccharide sữa và bifidobacteria", "Milk oligosaccharides and bifidobacteria"], lesson: "https://claude.ai/artifact/NSTGw6RifqjGBt21hev58J", practice: "https://claude.ai/artifact/M6vTiyR84QyeFFFhVcTv9J", video: "media/video-dairy-l7.mp4" },
-        { n: 8, title: ["Tiêu hoá sữa: phần nào còn lại", "Digesting milk: what is left"], lesson: "https://claude.ai/artifact/NHdvmnxN5M4noJVpQ3jAz5", practice: "https://claude.ai/artifact/CyboZtKmcTQyW51hiVibg5", video: "media/video-dairy-l8.mp4" },
-        { n: 9, title: ["Động học xử lý nhiệt", "Heat treatment kinetics"], lesson: "https://claude.ai/artifact/S8pMXkFJ4eyDBnDjQoNeff", practice: "https://claude.ai/artifact/7FsbGGkifoyFhdiRfM5C3K", video: "media/video-dairy-l9.mp4" },
-        { n: 10, title: ["Biến đổi do nhiệt: whey và Maillard", "Heat-induced changes: whey and Maillard"], lesson: "https://claude.ai/artifact/HLsHqUGgVofwPEBei9vN4v", practice: "https://claude.ai/artifact/1trPfkui1XosjrDAmUJiVh", video: "media/video-dairy-l10.mp4" },
-        { n: 11, title: ["Đồng hoá", "Homogenisation"], lesson: "https://claude.ai/artifact/UqWBmWRR65ZMWee5scPVUX", practice: "https://claude.ai/artifact/JrvCFRpWvsdaEPKeWUaVNu", video: "media/video-dairy-l11.mp4" },
-        { n: 12, title: ["Độ bền nhiệt của hệ keo", "Heat stability of the colloid"], lesson: "https://claude.ai/artifact/Xi6Y9T8kwVDPWXrdKFVKkj", practice: "https://claude.ai/artifact/5utYkekDiNNiohEqs1iyr6", video: "media/video-dairy-l12.mp4" },
-        { n: 13, title: ["Lên men sữa", "Milk fermentation"], lesson: "https://claude.ai/artifact/4zVMv9FLTEA9wmHwQA9NFE", practice: "https://claude.ai/artifact/JBxiYiXFrf2hp9FNykrPfL", video: "media/video-dairy-l13.mp4" },
-        { n: 14, title: ["Vi sinh sữa chua và EPS", "Yoghurt microbes and EPS"], lesson: "https://claude.ai/artifact/9BEnfFnJSy7wMhKG6pSMUN", practice: "https://claude.ai/artifact/Wr4gfNJZLoW8fD4R26Z4N8", video: "media/video-dairy-l14.mp4" },
-        { n: 15, title: ["Phô mai", "Cheese"], lesson: "https://claude.ai/artifact/Y6KEV57V6UMzvCDeMoGUke", practice: "https://claude.ai/artifact/81URCYCQvrxUeLWEiJxVNQ", video: "media/video-dairy-l15.mp4" },
-        { n: 16, title: ["Cô đặc, sấy, cream và bơ", "Concentration, drying, cream and butter"], lesson: "https://claude.ai/artifact/S6C8kU3HLJsc4j72wRH33D", practice: "https://claude.ai/artifact/NTWCTGYAnFgE8UZpb5TnVK", video: "media/video-dairy-l16.mp4" },
-        { n: 17, title: ["Probiotic và chủng khởi động", "Probiotics and starter cultures"], lesson: "https://claude.ai/artifact/XmkyQLuptsFhMLGnZQiZLL", practice: "https://claude.ai/artifact/52kcBE2s8ZVNHVrn7pj8yp", video: "media/video-dairy-l17.mp4" },
-        { n: 18, title: ["Prebiotic, synbiotic, postbiotic", "Prebiotics, synbiotics, postbiotics"], lesson: "https://claude.ai/artifact/Srj2pVxbTLdLaApyFAAgeb", practice: "https://claude.ai/artifact/JGTczXvxWaLzTvDFAaLhPc", video: "media/video-dairy-l18.mp4" },
-        { n: 19, title: ["Hệ vi sinh ruột và cách đo", "The gut microbiome and how to measure it"], lesson: "https://claude.ai/artifact/QPULgiBHiw1fCXJzBz3RbK", practice: "https://claude.ai/artifact/RWooc6YEjPNfj129JNv5jX", video: "media/video-dairy-l19.mp4" },
-        { n: 20, title: ["SCFA và chuyển hoá", "SCFAs and metabolism"], lesson: "https://claude.ai/artifact/Ut2VevXC9LVArDAKaPGM2Z", practice: "https://claude.ai/artifact/8WMvVU4TGzGehDRM2y5FD3", video: "media/video-dairy-l20.mp4" },
-        { n: 21, title: ["Các đường dẫn ruột–não", "Gut–brain pathways"], lesson: "https://claude.ai/artifact/AYuCiGMa2uacUKBr3C3Tz4", practice: "https://claude.ai/artifact/Qm2x8wxMURZ7HCVNR7q8Hv", video: "media/video-dairy-l21.mp4" },
-        { n: 22, title: ["Tryptophan, serotonin, kynurenine", "Tryptophan, serotonin, kynurenine"], lesson: "https://claude.ai/artifact/FoyCo3N1SC6ZHoMjsd4Exo", practice: "https://claude.ai/artifact/U51XA3CiPqTjBU9EVAPfnp", video: "media/video-dairy-l22.mp4" },
-        { n: 23, title: ["Đọc thử nghiệm ngẫu nhiên ở người", "Reading human randomised trials"], lesson: "https://claude.ai/artifact/BSuQou7SKLDFenzKxAyQso", practice: "https://claude.ai/artifact/X5wZKw3eMjsSTbYkV7W8hz", video: "media/video-dairy-l23.mp4" },
-        { n: 24, title: ["Seminar thẩm định ba bài báo", "Seminar: appraising three papers"], lesson: "https://claude.ai/artifact/VBJRy27wtsQsh7pLApMLJL", practice: "https://claude.ai/artifact/SKgEuA87T494GGd2SB5M6L", video: "media/video-dairy-l24.mp4" },
-        { n: 25, title: ["Đồ uống và công thức hoá", "Beverages and formulation"], lesson: "https://claude.ai/artifact/6jQ9VBcgfAgVJcGzt7xUpE", practice: "https://claude.ai/artifact/JyqaGy2kCGvyrWek5hPXYz", video: "media/video-dairy-l25.mp4" },
-        { n: 26, title: ["Thiết kế công thức cho mục tiêu sinh học", "Formulating for a biological target"], lesson: "https://claude.ai/artifact/LpjrqLqAv1iCxrq8BXgPSd", practice: "https://claude.ai/artifact/StM93VnFpaqEQUkw82zd6k", video: "media/video-dairy-l26.mp4" },
-        { n: 27, title: ["Bao bì và rào cản", "Packaging and barriers"], lesson: "https://claude.ai/artifact/745TpDmqF81FTH9UYQuUAR", practice: "https://claude.ai/artifact/FVp5qED9vUWg2KPVJEJyue", video: "media/video-dairy-l27.mp4" },
-        { n: 28, title: ["Hạn dùng: Q10 và Arrhenius", "Shelf life: Q10 and Arrhenius"], lesson: "https://claude.ai/artifact/QgGmuooaNpPCCvyVETookC", practice: "https://claude.ai/artifact/QmfwLpWFvmJgvsHd3DhhJm", video: "media/video-dairy-l28.mp4" },
-        { n: 29, title: ["Phân tích lý–hoá và cảm quan", "Physicochemical and sensory analysis"], lesson: "https://claude.ai/artifact/6wMHLLUhw543y3J53gJnZH", practice: "https://claude.ai/artifact/DNuJqyXn5moHzAf3HDNiyQ", video: "media/video-dairy-l29.mp4" },
-        { n: 30, title: ["Hệ thống chất lượng: HACCP, ISO 22000, melamine", "Quality systems: HACCP, ISO 22000, melamine"], lesson: "https://claude.ai/artifact/L1AiFnoNcUhSVzntMT1CZp", practice: "https://claude.ai/artifact/CAy14q7KMLebohpspLMa4Y", video: "media/video-dairy-l30.mp4" },
-        { n: 31, title: ["Capstone: soạn bản brief sản phẩm", "Capstone workshop: the product brief"], lesson: "https://claude.ai/artifact/6D2q23nESyMj64yadPHYKf", practice: "https://claude.ai/artifact/KoFVkCe7q8dUWiw6g2HP3M", video: "media/video-dairy-l31.mp4" },
-        { n: 32, title: ["Capstone: bảo vệ bản brief", "Capstone defence: defending the brief"], lesson: "https://claude.ai/artifact/E5y9F1YnDYTNZmZceYVrjF", practice: "https://claude.ai/artifact/Whazet4HNWX2YGSvRhFz2F", video: "media/video-dairy-l32.mp4" },
+        { n: 1, title: ["Sữa là gì về mặt sinh học", "What milk is, biologically"], lesson: "@d0242008f1", practice: "@9928902794", video: "@ff17e22a95" },
+        { n: 2, title: ["Hệ keo của sữa", "Milk as a colloid"], lesson: "@bc15985410", practice: "@0f30b43333", video: "@4bfc45fd83" },
+        { n: 3, title: ["Lactose và lactase", "Lactose and lactase"], lesson: "@37f8659afd", practice: "@2c3afa4ea8", video: "@9a70ad262d" },
+        { n: 4, title: ["Chất béo sữa và MFGM", "Milk fat and the MFGM"], lesson: "@ac24531210", practice: "@0cb04e357e", video: "@f1de555bfe" },
+        { n: 5, title: ["Casein và whey", "Casein and whey"], lesson: "@0e503dfd8c", practice: "@c35381ecd9", video: "@89e2ffeb3e" },
+        { n: 6, title: ["Khoáng, vitamin, enzyme bản địa", "Minerals, vitamins and native enzymes"], lesson: "@77e364bbfd", practice: "@61ac49795a", video: "@ff4efa890a" },
+        { n: 7, title: ["Oligosaccharide sữa và bifidobacteria", "Milk oligosaccharides and bifidobacteria"], lesson: "@d871f01ebd", practice: "@d2c1853abb", video: "@041b4b3ee1" },
+        { n: 8, title: ["Tiêu hoá sữa: phần nào còn lại", "Digesting milk: what is left"], lesson: "@b9aba56186", practice: "@028cefc3a8", video: "@396a77149c" },
+        { n: 9, title: ["Động học xử lý nhiệt", "Heat treatment kinetics"], lesson: "@695dac273a", practice: "@89acb0120f", video: "@ea48622916" },
+        { n: 10, title: ["Biến đổi do nhiệt: whey và Maillard", "Heat-induced changes: whey and Maillard"], lesson: "@0c3fcab922", practice: "@6f6d4ef8b9", video: "@014c9f01b3" },
+        { n: 11, title: ["Đồng hoá", "Homogenisation"], lesson: "@82628dfde7", practice: "@f3c8b66c00", video: "@fd5fe43adf" },
+        { n: 12, title: ["Độ bền nhiệt của hệ keo", "Heat stability of the colloid"], lesson: "@b53c506faf", practice: "@513de5b899", video: "@87cf8d3baa" },
+        { n: 13, title: ["Lên men sữa", "Milk fermentation"], lesson: "@ea61e4adc4", practice: "@413636342e", video: "@8762a7e858" },
+        { n: 14, title: ["Vi sinh sữa chua và EPS", "Yoghurt microbes and EPS"], lesson: "@681715a289", practice: "@081ce3497c", video: "@fc1b76cc0b" },
+        { n: 15, title: ["Phô mai", "Cheese"], lesson: "@3cc7efd4e1", practice: "@d8d6c3c48d", video: "@4fa7a1c0f2" },
+        { n: 16, title: ["Cô đặc, sấy, cream và bơ", "Concentration, drying, cream and butter"], lesson: "@a2bc7afd71", practice: "@d256a30229", video: "@b08da96adc" },
+        { n: 17, title: ["Probiotic và chủng khởi động", "Probiotics and starter cultures"], lesson: "@857f586e97", practice: "@41740c6077", video: "@9f05466c4f" },
+        { n: 18, title: ["Prebiotic, synbiotic, postbiotic", "Prebiotics, synbiotics, postbiotics"], lesson: "@d84ef8e193", practice: "@02442d1cf1", video: "@8f043ecde3" },
+        { n: 19, title: ["Hệ vi sinh ruột và cách đo", "The gut microbiome and how to measure it"], lesson: "@eadbdedcff", practice: "@be8e6cf5ef", video: "@1bf78e4671" },
+        { n: 20, title: ["SCFA và chuyển hoá", "SCFAs and metabolism"], lesson: "@f50475056a", practice: "@85b9b6e419", video: "@9f499c44fe" },
+        { n: 21, title: ["Các đường dẫn ruột–não", "Gut–brain pathways"], lesson: "@c260e283d0", practice: "@780e546503", video: "@aa404c9062" },
+        { n: 22, title: ["Tryptophan, serotonin, kynurenine", "Tryptophan, serotonin, kynurenine"], lesson: "@fa864db198", practice: "@bb8542305d", video: "@e5c37cf9c8" },
+        { n: 23, title: ["Đọc thử nghiệm ngẫu nhiên ở người", "Reading human randomised trials"], lesson: "@7ece65a2f1", practice: "@a9b975bc32", video: "@9fd0f45ac3" },
+        { n: 24, title: ["Seminar thẩm định ba bài báo", "Seminar: appraising three papers"], lesson: "@43cdcb9154", practice: "@55c519cf97", video: "@8c3fa99af5" },
+        { n: 25, title: ["Đồ uống và công thức hoá", "Beverages and formulation"], lesson: "@a70bc60456", practice: "@92602c5324", video: "@30dcdbcfd6" },
+        { n: 26, title: ["Thiết kế công thức cho mục tiêu sinh học", "Formulating for a biological target"], lesson: "@40bb560107", practice: "@b7596ce1d4", video: "@79b18217d2" },
+        { n: 27, title: ["Bao bì và rào cản", "Packaging and barriers"], lesson: "@96d7a33586", practice: "@2056c80ca2", video: "@5fb3e18846" },
+        { n: 28, title: ["Hạn dùng: Q10 và Arrhenius", "Shelf life: Q10 and Arrhenius"], lesson: "@78025ab87e", practice: "@3b1f79096b", video: "@2a8fadcdaf" },
+        { n: 29, title: ["Phân tích lý–hoá và cảm quan", "Physicochemical and sensory analysis"], lesson: "@1715176bb7", practice: "@9f364be57a", video: "@2a68748be6" },
+        { n: 30, title: ["Hệ thống chất lượng: HACCP, ISO 22000, melamine", "Quality systems: HACCP, ISO 22000, melamine"], lesson: "@b0ddb1c65a", practice: "@2833c403bb", video: "@5e17dde41c" },
+        { n: 31, title: ["Capstone: soạn bản brief sản phẩm", "Capstone workshop: the product brief"], lesson: "@9ca719c623", practice: "@1b1e48a1c5", video: "@ebdb8bebdd" },
+        { n: 32, title: ["Capstone: bảo vệ bản brief", "Capstone defence: defending the brief"], lesson: "@723a40bdca", practice: "@74c1d1e097", video: "@ef23bf3aa6" },
       ] },
     { who: ["Sở thích", "For fun"],
       title: ["Nếm rượu vang có hệ thống", "Systematic wine tasting"],
@@ -762,35 +736,35 @@ const ME = {
       ],
       art: "img/illus-selfstudy-wine.svg",
       lessons: [
-        { n: 1, title: ["Nếm rượu có hệ thống", "Tasting systematically"], lesson: "https://claude.ai/artifact/SgEqAYy53jf6DcxbxGJrpj", practice: "https://claude.ai/artifact/4XtMktHJ1egkLEcAu43SGd", video: "media/video-wine-l1.mp4" },
-        { n: 2, title: ["Vườn nho", "The vineyard"], lesson: "https://claude.ai/artifact/DdcEciBVCLjm951K1KRvsd", practice: "https://claude.ai/artifact/M5YgDhTPMvruD759pDnaCw", video: "media/video-wine-l2.mp4" },
-        { n: 3, title: ["Hầm rượu", "The cellar"], lesson: "https://claude.ai/artifact/HpDhNNqpqtq2g1Vhc3vBVR", practice: "https://claude.ai/artifact/4YYjimfoNFeym8gTUFk93g", video: "media/video-wine-l3.mp4" },
-        { n: 4, title: ["Giống nho trắng", "White grape varieties"], lesson: "https://claude.ai/artifact/N4kJpPPc3CpukMWfZ1WAYn", practice: "https://claude.ai/artifact/WREFwEJMqneDh73PwLTvmo", video: "media/video-wine-l4.mp4" },
-        { n: 5, title: ["Giống nho đỏ", "Red grape varieties"], lesson: "https://claude.ai/artifact/BFGyip2SoNURfJ6karC747", practice: "https://claude.ai/artifact/B5VpMo1rYmTQLrn6Hfhzmy", video: "media/video-wine-l5.mp4" },
-        { n: 6, title: ["Các phong cách khác", "Other wine styles"], lesson: "https://claude.ai/artifact/EKs5oT9Pr2TSKzAkZEe2oq", practice: "https://claude.ai/artifact/D9ZHskP6yg97Qf6NkxaKFK", video: "media/video-wine-l6.mp4" },
-        { n: 7, title: ["Rượu và món ăn", "Wine and food"], lesson: "https://claude.ai/artifact/KXTreuNKGFtMay47thEcgc", practice: "https://claude.ai/artifact/SoNjnH4tsDRxxKCmgjVWja", video: "media/video-wine-l7.mp4" },
-        { n: 8, title: ["Kỹ năng bàn tiệc", "Table skills"], lesson: "https://claude.ai/artifact/5LoYqPuPVtmJAg9dKtbS9K", practice: "https://claude.ai/artifact/6JekGLyzwEF1G5j9mMPvwa", video: "media/video-wine-l8.mp4" },
-        { n: 9, title: ["Luật rượu và nhãn chai", "Wine law and labels"], lesson: "https://claude.ai/artifact/Dn5LtoKmbrVSXryGPMc3VN", practice: "https://claude.ai/artifact/Xjr8sUGbkv9xGRmz6xjd9N", video: "media/video-wine-l9.mp4" },
-        { n: 10, title: ["Bordeaux", "Bordeaux"], lesson: "https://claude.ai/artifact/83vU9236fhwq7r78XSZkxR", practice: "https://claude.ai/artifact/8KxHmAdURAASx2AAWkPWja", video: "media/video-wine-l10.mp4" },
-        { n: 11, title: ["Burgundy và Beaujolais", "Burgundy and Beaujolais"], lesson: "https://claude.ai/artifact/12xmQprGm4Vipsb21PkLf2", practice: "https://claude.ai/artifact/7DAALDBmGpGSkd2maxSFg9", video: "media/video-wine-l11.mp4" },
-        { n: 12, title: ["Champagne và vang sủi", "Champagne and sparkling wine"], lesson: "https://claude.ai/artifact/L56xmCK2Zb2VEfSbNFDZZr", practice: "https://claude.ai/artifact/5PjwyM3hukeduT9dPaAL7B", video: "media/video-wine-l12.mp4" },
-        { n: 13, title: ["Loire, Alsace, Rhône", "Loire, Alsace, Rhône"], lesson: "https://claude.ai/artifact/X44PNidZ1CFJYsZydNitos", practice: "https://claude.ai/artifact/2Lwp6a2qXk2Jo3tAc2UrnP", video: "media/video-wine-l13.mp4" },
-        { n: 14, title: ["Bắc Ý", "Northern Italy"], lesson: "https://claude.ai/artifact/AjtADD7KEJELJPowQkCuzq", practice: "https://claude.ai/artifact/DkyhbES8gcsrvyPXWYi8Yn", video: "media/video-wine-l14.mp4" },
-        { n: 15, title: ["Trung và Nam Ý", "Central and southern Italy"], lesson: "https://claude.ai/artifact/Y3tEwTMMdpGELHhAKEyv9q", practice: "https://claude.ai/artifact/DtbbzT5YiS71EQvu3mNG9F", video: "media/video-wine-l15.mp4" },
-        { n: 16, title: ["Tây Ban Nha và Bồ Đào Nha", "Spain and Portugal"], lesson: "https://claude.ai/artifact/F1RQzVMs9dfdZrJf9dT2gG", practice: "https://claude.ai/artifact/Q7yH9PXqGMmwA3ZGkjFecP", video: "media/video-wine-l16.mp4" },
-        { n: 17, title: ["Đức, Áo, Hungary", "Germany, Austria, Hungary"], lesson: "https://claude.ai/artifact/9QcMQEmpZavEEzP1NxatTi", practice: "https://claude.ai/artifact/3Kign4UH9d9WNtSuJwHw2h", video: "media/video-wine-l17.mp4" },
-        { n: 18, title: ["Hoa Kỳ", "United States"], lesson: "https://claude.ai/artifact/GePaqD9ReBwyTWDePZwoMD", practice: "https://claude.ai/artifact/Nx54APLwBK2x9gkbmkrojb", video: "media/video-wine-l18.mp4" },
-        { n: 19, title: ["Nam bán cầu", "Southern Hemisphere"], lesson: "https://claude.ai/artifact/Rx2bDrzCNcYyVfaib7nTTy", practice: "https://claude.ai/artifact/BSb8Ki2SLpYcLPGU8bGVKg", video: "media/video-wine-l19.mp4" },
-        { n: 20, title: ["Niên vụ, tuổi rượu, giá trị", "Vintage, age and value"], lesson: "https://claude.ai/artifact/UsZZhzcXQTbpfSDKuPJ6iq", practice: "https://claude.ai/artifact/QbaRThq4YZioVwHFkoQnSx", video: "media/video-wine-l20.mp4" },
-        { n: 21, title: ["Nếm mù suy luận", "Deductive blind tasting"], lesson: "https://claude.ai/artifact/Sai8xFgRF13nY9JPhEzLSz", practice: "https://claude.ai/artifact/Ef9QYLH9aC2zq6JgiRaELs", video: "media/video-wine-l21.mp4" },
-        { n: 22, title: ["Phục vụ chuẩn", "Professional service"], lesson: "https://claude.ai/artifact/Dx1vFAV7DD7feninHFY6FM", practice: "https://claude.ai/artifact/Dc2B3fbjHJKYkZy51yksTr", video: "media/video-wine-l22.mp4" },
-        { n: 23, title: ["Bảo quản và tủ rượu tại nhà", "Storage and the home cellar"], lesson: "https://claude.ai/artifact/F2biAWtFUta4qzNJe2Ep1Z", practice: "https://claude.ai/artifact/HhL6qdgCms8f3AeX6GZu3Q", video: "media/video-wine-l23.mp4" },
-        { n: 24, title: ["Wine list và kinh doanh", "The wine list and the business"], lesson: "https://claude.ai/artifact/3A4j6Mm4JHTyDs3JqMVnoC", practice: "https://claude.ai/artifact/2DV3T16iE8AziiunaArUJm", video: "media/video-wine-l24.mp4" },
-        { n: 25, title: ["Pairing nâng cao", "Advanced pairing"], lesson: "https://claude.ai/artifact/E9dmVBpv29zjyF28KcP6ys", practice: "https://claude.ai/artifact/BsdBTipNJMZBgB9PhMEn86", video: "media/video-wine-l25.mp4" },
-        { n: 26, title: ["Rượu mạnh và cocktail cổ điển", "Spirits and classic cocktails"], lesson: "https://claude.ai/artifact/Hh9eHcD8o3JfMijYvJrRmr", practice: "https://claude.ai/artifact/2HhJ3ZD9XsDuN2n4wJu63W", video: "media/video-wine-l26.mp4" },
-        { n: 27, title: ["Sake và bia", "Sake and beer"], lesson: "https://claude.ai/artifact/2Gbhk117Nf7gL9WXeChenJ", practice: "https://claude.ai/artifact/Go1J7Kn3HzLbWsU6PfX9QJ", video: "media/video-wine-l27.mp4" },
-        { n: 28, title: ["Trà, cà phê, đồ uống không cồn", "Tea, coffee and non-alcoholic drinks"], lesson: "https://claude.ai/artifact/8iYcCSG2kjkkRwitBEEoPM", practice: "https://claude.ai/artifact/QBgmqHCg1JLU4J3LEfAztb", video: "media/video-wine-l28.mp4" },
-        { n: 29, title: ["Capstone: buổi nếm tại nhà", "Capstone: a tasting at home"], lesson: "https://claude.ai/artifact/H1AMTTsQiFZ4UbbAWJnrmD", practice: "https://claude.ai/artifact/MuExtNbNaH2qa8LgdmiCEk", video: "media/video-wine-l29.mp4" },
+        { n: 1, title: ["Nếm rượu có hệ thống", "Tasting systematically"], lesson: "@b019666078", practice: "@efd9392bb6", video: "@f0fd755194" },
+        { n: 2, title: ["Vườn nho", "The vineyard"], lesson: "@7945966af5", practice: "@09fd8ca0b7", video: "@78cc4dad7a" },
+        { n: 3, title: ["Hầm rượu", "The cellar"], lesson: "@e65a54efd5", practice: "@cf2f186121", video: "@420eb33c9d" },
+        { n: 4, title: ["Giống nho trắng", "White grape varieties"], lesson: "@acef238635", practice: "@5dd047a484", video: "@b017784df8" },
+        { n: 5, title: ["Giống nho đỏ", "Red grape varieties"], lesson: "@62b999f75c", practice: "@b2d25d9694", video: "@afc76a9245" },
+        { n: 6, title: ["Các phong cách khác", "Other wine styles"], lesson: "@fc648cfa11", practice: "@ffc7fb7221", video: "@b3ce430d3e" },
+        { n: 7, title: ["Rượu và món ăn", "Wine and food"], lesson: "@dcd5e74b90", practice: "@f6ddf20a1e", video: "@31288620ad" },
+        { n: 8, title: ["Kỹ năng bàn tiệc", "Table skills"], lesson: "@50edf13052", practice: "@d9cf4db2e8", video: "@7721f1a820" },
+        { n: 9, title: ["Luật rượu và nhãn chai", "Wine law and labels"], lesson: "@c91b454a6f", practice: "@abd0171600", video: "@efae1b0463" },
+        { n: 10, title: ["Bordeaux", "Bordeaux"], lesson: "@736e9eb4b7", practice: "@72e4dec7ff", video: "@0fa6f86aa7" },
+        { n: 11, title: ["Burgundy và Beaujolais", "Burgundy and Beaujolais"], lesson: "@86cd55c4ce", practice: "@c38613e78e", video: "@b5ebc4c03f" },
+        { n: 12, title: ["Champagne và vang sủi", "Champagne and sparkling wine"], lesson: "@fb2e59995c", practice: "@606ccc5c77", video: "@780a7768a8" },
+        { n: 13, title: ["Loire, Alsace, Rhône", "Loire, Alsace, Rhône"], lesson: "@f2fb96ed86", practice: "@fac865b2c5", video: "@ef88baaa5c" },
+        { n: 14, title: ["Bắc Ý", "Northern Italy"], lesson: "@662ca4493b", practice: "@d03793475e", video: "@548925094e" },
+        { n: 15, title: ["Trung và Nam Ý", "Central and southern Italy"], lesson: "@2389f34884", practice: "@1013b11cba", video: "@77b11c1965" },
+        { n: 16, title: ["Tây Ban Nha và Bồ Đào Nha", "Spain and Portugal"], lesson: "@bad4dab3e2", practice: "@f085ae3f34", video: "@fe7afb6f17" },
+        { n: 17, title: ["Đức, Áo, Hungary", "Germany, Austria, Hungary"], lesson: "@1adaa896fd", practice: "@7f76c34b3a", video: "@a15b01297c" },
+        { n: 18, title: ["Hoa Kỳ", "United States"], lesson: "@2d6c160f24", practice: "@9102c34052", video: "@c50cee0bff" },
+        { n: 19, title: ["Nam bán cầu", "Southern Hemisphere"], lesson: "@cfe724d02f", practice: "@7ca0067499", video: "@ab48304e01" },
+        { n: 20, title: ["Niên vụ, tuổi rượu, giá trị", "Vintage, age and value"], lesson: "@145fe59e88", practice: "@4084aa6076", video: "@2308bc3ba7" },
+        { n: 21, title: ["Nếm mù suy luận", "Deductive blind tasting"], lesson: "@776f1dbc55", practice: "@ebde958342", video: "@088d0462cb" },
+        { n: 22, title: ["Phục vụ chuẩn", "Professional service"], lesson: "@9fcf2c1cfc", practice: "@8807207184", video: "@95b271aadc" },
+        { n: 23, title: ["Bảo quản và tủ rượu tại nhà", "Storage and the home cellar"], lesson: "@a388bfb3ab", practice: "@e209e21045", video: "@bc8f696918" },
+        { n: 24, title: ["Wine list và kinh doanh", "The wine list and the business"], lesson: "@4c956c35f9", practice: "@0663530ed4", video: "@4069c5a72e" },
+        { n: 25, title: ["Pairing nâng cao", "Advanced pairing"], lesson: "@2f7658a345", practice: "@aa6b706624", video: "@20e99a03b0" },
+        { n: 26, title: ["Rượu mạnh và cocktail cổ điển", "Spirits and classic cocktails"], lesson: "@0776a9919e", practice: "@04bfb040bf", video: "@3411c7691c" },
+        { n: 27, title: ["Sake và bia", "Sake and beer"], lesson: "@a4ed8a68c7", practice: "@de1cb8ec63", video: "@047963a5e1" },
+        { n: 28, title: ["Trà, cà phê, đồ uống không cồn", "Tea, coffee and non-alcoholic drinks"], lesson: "@eacd1609e6", practice: "@261c1df1e1", video: "@bf45e046f1" },
+        { n: 29, title: ["Capstone: buổi nếm tại nhà", "Capstone: a tasting at home"], lesson: "@779e4d7465", practice: "@31a1947bca", video: "@2570b5c914" },
       ] },
   ],
 
@@ -873,6 +847,11 @@ const UI = {
   essTopics: ["chủ đề", "topics"], essCheck: ["phải làm được", "by the end"], essMats: ["tài liệu", "materials"], essSoon: ["đang soạn", "in preparation"],
   openVisual: ["mở visual", "open visual"], none: ["chưa có", "not yet"],
   sheetNote: ["Phiếu bài tập là bản mình dịch từ phiếu của giáo viên ở trường, nên chỉ ghi tên.", "Worksheets are my translations of the school teacher's sheets, so only titles are listed."],
+  libNote: ["Slides, video, cheat sheet, phiếu bài tập và trang tương tác mình giữ riêng. Nếu bạn cần xem, email cho mình:", "I keep the slides, videos, cheat sheets, worksheets and interactive pages private. If you would like to see them, email me:"],
+  libOpenNote: ["Thư viện riêng đang mở trên máy này.", "The private library is open on this device."],
+  libBtn: ["Thư viện riêng", "Private library"], libLock: ["Khoá thư viện", "Lock library"],
+  libTitle: ["Thư viện riêng", "Private library"], libAsk: ["Nhập mật khẩu để mở tài liệu trên máy này.", "Enter the passphrase to open the materials on this device."],
+  libGo: ["Mở", "Open"], libCancel: ["Huỷ", "Cancel"], libWrong: ["Sai mật khẩu.", "Wrong passphrase."], libWait: ["Đang mở…", "Opening…"],
   privateNote: ["Các bài này viết cùng Claude; nếu link chưa mở được, nhắn mình để xin quyền xem.", "These lessons were written with Claude; if a link doesn't open, message me for access."],
   lessonN: ["Bài", "Lesson"], partN: ["Phần", "Part"], lessonsN: ["Bài", "Lessons"], lessonLink: ["bài giảng", "lesson"], practiceLink: ["thực hành", "practice"], videoLink: ["video", "video"],
   schoolTitle: ["Ở trường: Python và dữ liệu", "At university: Python and data"], buildTitle: ["Tự làm: công cụ cho mình", "On my own: tools for myself"],
@@ -1008,16 +987,16 @@ function flipBook(dir) {
 const inK = (x, k) => k >= x.ks[0] && k <= x.ks[1];
 function kRow(k) {
   const T = ME.tutor, sep = `<span class="sep"> · </span>`;
-  const link = (x) => `<a href="${esc(x.url)}" target="_blank" rel="noopener">${t(x.name)}</a>`;
-  const visual = T.lessons.filter((x) => inK(x, k)).map((x) => `<a href="${esc(x.url)}#k${k}" target="_blank" rel="noopener">Visual K${k} · ${esc(T.tools[k - 1])}</a>`);
+  const link = (x) => lk(x.url, t(x.name));
+  const visual = T.lessons.filter((x) => inK(x, k)).map((x) => lk(x.url, `Visual K${k} · ${esc(T.tools[k - 1])}`, `#k${k}`));
   const slides = T.slides.filter((x) => inK(x, k)).map(link);
-  const videos = T.videos.filter((v) => inK(v, k)).map((v) => `<button class="textbtn" data-video="${esc(v.src)}" data-poster="${esc(v.poster)}">${t(v.name)}</button>`);
+  const videos = T.videos.filter((v) => inK(v, k)).map((v) => lk(v.src, t(v.name)));
   const cheats = T.cheats.filter((x) => inK(x, k)).map(link);
   const ab = [3 * k - 2, 3 * k - 1, 3 * k];
   const row = (label, items) => items.length ? `<dt>${t(label)}</dt><dd>${items.join(sep)}</dd>` : "";
   return `<details class="krow"><summary><b>K${k}</b><span>${t(T.stages[k - 1])}</span></summary><dl>
     ${row(UI.kVisual, visual)}${row(UI.kSlides, slides)}${row(UI.kVideo, videos)}${row(UI.kCheat, cheats)}
-    <dt>${t(UI.kSheets)}</dt><dd><ol class="ab">${ab.map((a) => `<li><b>AB${a}</b><span>${esc(T.worksheets[a - 1])}</span></li>`).join("")}</ol></dd></dl></details>`;
+    <dt>${t(UI.kSheets)}</dt><dd>${LIB && LIB[T.worksheets] ? `<ol class="ab">${ab.map((a) => `<li><b>AB${a}</b><span>${esc(LIB[T.worksheets].list[a - 1])}</span></li>`).join("")}</ol>` : libLabel(`AB${ab[0]}–AB${ab[2]}`)}</dd></dl></details>`;
 }
 // Mỗi chặng là một thẻ gọn; bấm thì mở danh sách từng K ngay bên dưới
 function unitHTML(u, i) {
@@ -1025,15 +1004,15 @@ function unitHTML(u, i) {
   return `<button type="button" class="unit u${i + 1}" data-unit="${i}" aria-expanded="false" aria-controls="up${i}">
       <span class="uk">${t(UI.unitN)} ${i + 1} · K${u.ks[0]}–K${u.ks[1]}</span><span class="ut">${t(u.title)}</span>
       <span class="uh"><span class="o">${t(UI.unitOpen)}</span><span class="c">${t(UI.unitClose)}</span></span></button>
-    <div class="upanel" id="up${i}" hidden>${ks.map(kRow).join("")}</div>`;
+    <div class="upanel" id="up${i}" hidden><p class="usum">${t(u.sum)}</p>${ks.map(kRow).join("")}</div>`;
 }
 function essModule(m, i) {
-  const sep = `<span class="sep"> · </span>`, a = (u, l) => `<a href="${esc(u)}" target="_blank" rel="noopener">${t(l)}</a>`;
+  const sep = `<span class="sep"> · </span>`, a = (u, l) => lk(u, t(l));
   const mats = [m.slides && a(m.slides, UI.kSlides), m.practice && a(m.practice, UI.practiceLink)].filter(Boolean);
   return `<button type="button" class="unit" data-unit="e${i}" aria-expanded="false" aria-controls="ep${i}">
       <span class="uk">Module ${i}</span><span class="ut">${t(m.title)}</span>
       <span class="uh"><span class="o">${t(UI.unitOpen)}</span><span class="c">${t(UI.unitClose)}</span></span></button>
-    <div class="upanel" id="ep${i}" hidden><dl class="mdl">
+    <div class="upanel" id="ep${i}" hidden><p class="usum">${t(m.sum)}</p><dl class="mdl">
       <dt>${t(UI.essTopics)}</dt><dd>${m.topics.map(esc).join(sep)}</dd>
       <dt>${t(UI.essCheck)}</dt><dd>${t(m.check)}</dd>
       <dt>${t(UI.essMats)}</dt><dd>${mats.length ? mats.join(sep) : `<span class="faint">${t(UI.essSoon)}</span>`}</dd></dl></div>`;
@@ -1045,10 +1024,10 @@ function tutorHTML() {
     ${T.terms.map((tm) => `<div class="term"><b class="t">${t(tm.name)}</b>
       <div class="flow">${tm.units.map(unitHTML).join("")}</div></div>`).join("")}
     <div class="term-next">${t(T.next)}</div>
-    <p class="note term-note">${t(UI.sheetNote)}</p></div>
+    ${libNote()}</div>
     <div class="subject">${subjHead(E)}
     <div class="term"><div class="flow">${E.modules.map(essModule).join("")}</div></div>
-    <p class="note term-note">${t(UI.privateNote)}</p></div>`;
+    ${libNote()}</div>`;
 }
 
 /* ---- 6. Học code (GitHub lấy trực tiếp khi mở trang) ---- */
@@ -1103,7 +1082,7 @@ function paintGitHub() {
 }
 const link2 = (u) => Array.isArray(u) ? t(u) : u;   // link một ngôn ngữ, hoặc [vi, en]
 const lessonLi = (l) => `<li><span class="ln">${t(UI.lessonN)} ${l.n}</span><span class="lt">${t(l.title)}</span>
-          <span class="ll"><a href="${esc(link2(l.lesson))}" target="_blank" rel="noopener">${t(UI.lessonLink)}</a> · <a href="${esc(link2(l.practice))}" target="_blank" rel="noopener">${t(UI.practiceLink)}</a>${l.video ? ` · <button class="textbtn" data-video="${esc(l.video)}" data-poster="${esc(l.video.replace(".mp4", "-cover.jpg"))}">${t(UI.videoLink)}</button>` : ""}</span></li>`;
+          <span class="ll">${lk(link2(l.lesson), t(UI.lessonLink))} · ${lk(link2(l.practice), t(UI.practiceLink))}${l.video ? ` · ${lk(l.video, t(UI.videoLink))}` : ""}</span></li>`;
 
 /* ==================================================================
    GIAO DIỆN "BÀI BÁO KHOA HỌC": các mục đánh số, mỗi mục dùng chung ba thành phần
@@ -1164,7 +1143,7 @@ function learnRows() {
     return `<details class="row topic"><summary>${w.art ? `<img class="thumb" src="${esc(w.art)}" alt="" loading="lazy">` : "<span></span>"}
         <span><span class="rt">${t(w.title)}</span><span class="rs">${t(w.who)} · ${count}</span></span></summary>
       <div class="rbody"><p>${t(w.text)}</p>${w.art ? `<figure class="fig wide"><button type="button" data-zoom="${esc(w.art)}" aria-label="${t(UI.figT)} ${wi + 1}"><img src="${esc(w.art)}" alt="" loading="lazy"></button><figcaption><b>${t(UI.figT)} ${wi + 1}.</b> ${t(w.title)}</figcaption></figure>` : ""}${list}</div></details>`;
-  }).join("")}</div><p class="note" style="margin-top:16px">${t(UI.privateNote)}</p>`;
+  }).join("")}</div>${libNote()}`;
 }
 function skillsHTML() {
   return `<dl class="kw">${ME.skills.map(([g, list], gi) => `<dt>${t(g)}</dt><dd${gi === 2 ? ' class="learning"' : ""}>${list.map(esc).join(", ")}</dd>`).join("")}</dl>`;
@@ -1225,6 +1204,61 @@ function watchToc() {
   document.querySelectorAll("section.sec").forEach((s) => tocObs.observe(s));
 }
 
+/* ---- Thư viện riêng: tài liệu mã hoá trong library/ (tools/library.py). Người xem thấy tên mục kèm
+   dấu khoá; chủ nhập mật khẩu một lần, khoá giải mã được lưu ở localStorage của máy đó. ---- */
+let LIB = null, LIBK = null;
+const libLabel = (label) => `<span class="locked">${label}</span>`;
+function lk(key, label, hash = "") {
+  const e = LIB && LIB[key];
+  if (!e) return libLabel(label);
+  if (e.u) return `<a href="${esc(e.u)}" target="_blank" rel="noopener">${label}</a>`;
+  return `<button class="textbtn" data-lib="${esc(key)}" data-hash="${esc(hash)}">${label}</button>`;
+}
+const libNote = () => LIB ? `<p class="note term-note">${t(UI.libOpenNote)}</p>`
+  : `<p class="note term-note">${t(UI.libNote)} <a href="mailto:${esc(ME.emails[0].address)}">${esc(ME.emails[0].address)}</a></p>`;
+const b64d = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+const b64e = (b) => btoa(String.fromCharCode(...b));
+async function libOpen(path, K) {
+  const r = await fetch(path); if (!r.ok) throw new Error(path);
+  const b = new Uint8Array(await r.arrayBuffer()), end = b.length - 32;
+  if (!await crypto.subtle.verify("HMAC", K.mac, b.subarray(end), b.subarray(0, end))) throw new Error("bad key");
+  return crypto.subtle.decrypt({ name: "AES-CTR", counter: b.slice(0, 16), length: 64 }, K.enc, b.subarray(16, end));
+}
+async function libLoad(raw) {
+  const K = { enc: await crypto.subtle.importKey("raw", raw.slice(0, 32), "AES-CTR", false, ["decrypt"]),
+              mac: await crypto.subtle.importKey("raw", raw.slice(32), { name: "HMAC", hash: "SHA-256" }, false, ["verify"]) };
+  LIB = JSON.parse(new TextDecoder().decode(await libOpen("library/m.bin", K))); LIBK = K;
+}
+async function libUnlock(pass) {
+  const s = await (await fetch("library/salt.json")).json();
+  const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pass.normalize("NFC")), "PBKDF2", false, ["deriveBits"]);
+  const raw = new Uint8Array(await crypto.subtle.deriveBits({ name: "PBKDF2", salt: b64d(s.salt), iterations: s.iter, hash: "SHA-256" }, base, 512));
+  await libLoad(raw); store.set("portfolio-lib", b64e(raw));
+}
+const blobs = {};
+async function libBlob(id, type) { return blobs[id] ||= URL.createObjectURL(new Blob([await libOpen(`library/${id}.bin`, LIBK)], { type })); }
+async function libFile(btn) {
+  const e = LIB[btn.dataset.lib];
+  if (e.t.startsWith("video/")) {
+    const v = $("#vidPlayer"); v.removeAttribute("src"); v.poster = e.p ? await libBlob(e.p, "image/jpeg") : ""; $("#vidDlg").showModal();
+    v.src = await libBlob(e.f, e.t); v.play().catch(() => {}); return;
+  }
+  const w = window.open("", "_blank");   // mở tab ngay trong cú bấm, kẻo trình duyệt chặn popup
+  const url = await libBlob(e.f, e.t); if (w) { w.opener = null; w.location = url + btn.dataset.hash; } else location.href = url;
+}
+function libPaint() { $("#libBtn").textContent = t(LIB ? UI.libLock : UI.libBtn); }
+$("#libBtn").onclick = () => {
+  if (LIB) { LIB = LIBK = null; store.set("portfolio-lib", ""); render(); return libPaint(); }
+  $("#libTitle").textContent = t(UI.libTitle); $("#libAsk").textContent = t(UI.libAsk); $("#libGo").textContent = t(UI.libGo);
+  $("#libCancel").textContent = t(UI.libCancel); $("#libMsg").textContent = ""; $("#libPass").value = ""; $("#libDlg").showModal();
+};
+$("#libCancel").onclick = () => $("#libDlg").close();
+$("#libForm").onsubmit = async (ev) => {
+  ev.preventDefault(); $("#libMsg").textContent = t(UI.libWait);
+  try { await libUnlock($("#libPass").value); $("#libDlg").close(); render(); libPaint(); }
+  catch { $("#libMsg").textContent = t(UI.libWrong); }
+};
+
 // Mọi cú bấm gắn một lần ở document, vì nội dung được vẽ lại khi đổi ngôn ngữ
 document.addEventListener("click", (e) => {
   const q = (sel) => e.target.closest(sel);
@@ -1241,6 +1275,7 @@ document.addEventListener("click", (e) => {
     if (open) { btn.setAttribute("aria-expanded", "true"); $("#" + btn.getAttribute("aria-controls")).hidden = false; }
     return;
   }
+  if (q("[data-lib]")) { libFile(q("[data-lib]")).catch(() => {}); return; }
   const vid = q("[data-video]");
   if (vid) { const v = $("#vidPlayer"); v.src = vid.dataset.video; v.poster = vid.dataset.poster; $("#vidDlg").showModal(); v.play().catch(() => {}); return; }
   const zoom = q("[data-zoom]");
@@ -1259,12 +1294,15 @@ $("#vidDlg").addEventListener("close", () => $("#vidPlayer").pause());
 let theme = store.get("portfolio-theme") === "dark" ? "dark" : "light";
 const applyTheme = () => document.documentElement.setAttribute("data-theme", theme);
 applyTheme();
-$("#langBtn").onclick = () => { lang = lang === "vi" ? "en" : "vi"; store.set("portfolio-lang", lang); render(); paintGitHub(); };
+$("#langBtn").onclick = () => { lang = lang === "vi" ? "en" : "vi"; store.set("portfolio-lang", lang); render(); paintGitHub(); libPaint(); };
 $("#themeBtn").onclick = () => { theme = theme === "dark" ? "light" : "dark"; store.set("portfolio-theme", theme); applyTheme(); $("#themeBtn").textContent = UI.themeTo[theme][L()]; };
 UI.themeTo = { light: ["Nền tối", "Dark mode"], dark: ["Nền sáng", "Light mode"] };
 
 render();
+libPaint();
 loadGitHub();
+const savedKey = store.get("portfolio-lib");
+if (savedKey) libLoad(b64d(savedKey)).then(() => { render(); libPaint(); }).catch(() => store.set("portfolio-lib", ""));   // khoá cũ (đã đổi mật khẩu) thì bỏ
 </script>
 </body>
 </html>
