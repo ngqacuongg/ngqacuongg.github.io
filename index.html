@@ -227,6 +227,15 @@
   .fig-ig .f-gone { fill: none; stroke: var(--f-ac); stroke-width: 2.2; stroke-dasharray: 4 3; } .fig-ig .f-big { stroke-width: 3; stroke-dasharray: 6 4; } .fig-ig .f-gonebar { fill: var(--f-ac); opacity: .35; }
   .fig-ig .f-lens { fill: var(--f-white); opacity: .94; } .fig-ig .f-rim { fill: none; stroke: var(--f-ink); stroke-width: 12; }
   .fig-ig .f-handle { stroke: var(--f-ink); stroke-width: 20; stroke-linecap: round; } .fig-ig .f-pill { fill: var(--f-ac); }
+  .fig-cv { --f-bg: #f3f4f1; --f-blob: #e6ebf0; --f-ac: #2c4a6b; --f-ink: #22272b; --f-white: #ffffff; --f-line: #d6dad6; --f-soft: #c9d3dd; }
+  :root[data-theme="dark"] .fig-cv { --f-bg: #1f2123; --f-blob: #262b30; --f-ac: #9dbbd9; --f-ink: #eceeee; --f-white: #2c2f32; --f-line: #474c50; --f-soft: #3a4550; }
+  .fig-cv .f-bg { fill: var(--f-bg); } .fig-cv .f-blob { fill: var(--f-blob); }
+  .fig-cv .f-card, .fig-cv .f-paper { fill: var(--f-white); stroke: var(--f-line); stroke-width: 2; stroke-linejoin: round; }
+  .fig-cv .f-lab { fill: var(--f-soft); } .fig-cv .f-in { fill: var(--f-bg); stroke: var(--f-line); stroke-width: 1.5; }
+  .fig-cv .f-ink { fill: var(--f-ink); } .fig-cv .f-ac { fill: var(--f-ac); } .fig-cv .f-line { fill: var(--f-line); }
+  .fig-cv .f-rule { stroke: var(--f-ink); stroke-width: 1.2; }
+  .fig-cv .f-dash { fill: none; stroke: var(--f-ac); stroke-width: 2.5; stroke-dasharray: 6 5; stroke-linecap: round; } .fig-cv .f-arrow { fill: none; stroke: var(--f-ac); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+  .fig-cv .f-tag { font-size: 16px; font-weight: 700; fill: var(--f-white); letter-spacing: .04em; }
   .fig-site { --f-dev: #1f2a2e; --f-base: #c9c2b4; --f-dent: #b3ab9c; --f-blob: #eef0e8; }
   :root[data-theme="dark"] .fig-site { --f-dev: #3b4649; --f-base: #4b4b47; --f-dent: #3a3a37; --f-blob: #1f2423; }
   .fig-site .f-bg { fill: var(--bg); } .fig-site .f-blob { fill: var(--f-blob); }
@@ -857,6 +866,9 @@ const ME = {
     { title: ["Follower Instagram", "Instagram follow checker"], text: ["Đọc file dữ liệu tự xuất từ Instagram để xem ai đã unfollow, ai không follow lại; chạy hoàn toàn trên máy, không gửi dữ liệu đi đâu.", "Reads your own Instagram data export to show who unfollowed and who doesn't follow back; runs entirely in the browser, nothing is sent anywhere."],
       url: "https://ngqacuongg.github.io/hoc-claude-code/instagram/", code: "instagram", tags: ["HTML", "JS", "localStorage"],
       fig: "ig", alt: ["Sơ đồ: so hai danh sách follower và following, rồi so hai bản xuất để tìm người đã unfollow", "Diagram: compare the follower and following lists, then two exports to find who unfollowed"] },
+    { title: ["Science CV", "Science CV"], text: ["Điền CV khoa học vào form, xem trước trang A4 rồi in ra PDF; dữ liệu chỉ nằm trong trình duyệt. Bố cục dựa theo mẫu sciencecv (MIT) của Tuan Nguyen.", "Fill in a science CV, preview the A4 page and print it to PDF; your data stays in the browser. Layout based on Tuan Nguyen's MIT-licensed sciencecv template."],
+      url: "https://ngqacuongg.github.io/hoc-claude-code/science-cv/", code: "science-cv", tags: ["HTML", "JS", "Print CSS"],
+      fig: "cv", alt: ["Sơ đồ: điền form, xem trước trang CV khổ A4, rồi in ra file PDF", "Diagram: fill in a form, preview the A4 CV page, then print it to a PDF"] },
     { title: ["Bản tin buổi sáng", "Morning brief"], text: ["Tác vụ 8h sáng tạo danh sách việc, Python gộp thành một trang.", "An 8 am task writes the day's list; Python builds it into a page."],
       url: "https://ngqacuongg.github.io/hoc-claude-code/brief/", code: "brief", tags: ["Python", "Automation"] },
     { title: ["Trang cá nhân này", "This website"], text: ["Một file HTML viết tay, hai ngôn ngữ, trình bày theo bố cục một bài báo khoa học.", "One hand-written HTML file, two languages, laid out like a research paper."],
@@ -1133,6 +1145,28 @@ const TOOL_FIGS = {
     <path d="M433 237 L486 290" class="f-handle"/>
     <rect x="466" y="96" width="98" height="34" rx="17" class="f-pill"/><text x="515" y="119" class="f-tag f-tagw" text-anchor="middle">unfollow</text>
     <path d="M466 113 C 446 118, 436 140, 428 152" class="f-dash"/>
+  </svg>`;
+  },
+  cv: () => {
+    const sec = (y, rows) => `<rect x="272" y="${y}" width="58" height="6" rx="3" class="f-ac"/><line x1="272" y1="${y + 11}" x2="442" y2="${y + 11}" class="f-rule"/>`
+      + rows.map((w, i) => (w < 0
+        ? `<rect x="272" y="${y + 19 + i * 11}" width="${-w}" height="6" rx="3" class="f-ink"/><rect x="${442 - 34}" y="${y + 19 + i * 11}" width="34" height="5" rx="2.5" class="f-line"/>`
+        : `<circle cx="276" cy="${y + 22 + i * 11}" r="2" class="f-ink"/><rect x="283" y="${y + 19 + i * 11}" width="${w}" height="5" rx="2.5" class="f-line"/>`)).join("");
+    return `<svg viewBox="0 0 640 360" aria-hidden="true">
+    <rect width="640" height="360" rx="6" class="f-bg"/>
+    <circle cx="330" cy="186" r="150" class="f-blob"/>
+    <g transform="rotate(-6 132 190)">
+      <rect x="62" y="98" width="148" height="186" rx="8" class="f-card"/>
+      ${[0, 1, 2, 3].map((i) => `<rect x="76" y="${114 + i * 42}" width="${[46, 60, 38, 52][i]}" height="6" rx="3" class="f-lab"/><rect x="76" y="${124 + i * 42}" width="120" height="18" rx="3" class="f-in"/>`).join("")}
+    </g>
+    <path d="M214 190 C 228 190, 234 190, 242 190" class="f-dash"/><path d="M236 183 L244 190 L236 197" class="f-arrow"/>
+    <rect x="252" y="32" width="210" height="297" rx="3" class="f-paper"/>
+    <rect x="272" y="54" width="96" height="12" rx="3" class="f-ink"/>
+    <rect x="402" y="54" width="40" height="5" rx="2.5" class="f-line"/><rect x="410" y="63" width="32" height="5" rx="2.5" class="f-line"/>
+    <rect x="272" y="74" width="70" height="6" rx="3" class="f-ink" opacity=".55"/>
+    ${sec(98, [-74, 120, 100])}${sec(152, [-90, 130, 112, -64, 96])}${sec(228, [140, 118])}${sec(270, [124, 104])}
+    <path d="M466 200 C 490 200, 500 220, 512 236" class="f-dash"/>
+    <rect x="482" y="240" width="96" height="36" rx="18" class="f-ac"/><text x="530" y="264" class="f-tag" text-anchor="middle">PDF</text>
   </svg>`;
   },
   site: () => `<svg viewBox="0 0 640 360" aria-hidden="true">
