@@ -849,7 +849,7 @@ const UI = {
   sheetNote: ["Phiếu bài tập là bản mình dịch từ phiếu của giáo viên ở trường, nên chỉ ghi tên.", "Worksheets are my translations of the school teacher's sheets, so only titles are listed."],
   libNote: ["Slides, video, cheat sheet, phiếu bài tập và trang tương tác mình giữ riêng. Nếu bạn cần xem, email cho mình:", "I keep the slides, videos, cheat sheets, worksheets and interactive pages private. If you would like to see them, email me:"],
   libOpenNote: ["Thư viện riêng đang mở trên máy này.", "The private library is open on this device."],
-  libBtn: ["Thư viện riêng", "Private library"], libLock: ["Khoá thư viện", "Lock library"],
+  libOwner: ["Mở thư viện (chủ)", "Open library (owner)"], libBtn: ["Thư viện riêng", "Private library"], libLock: ["Khoá thư viện", "Lock library"],
   libTitle: ["Thư viện riêng", "Private library"], libAsk: ["Nhập mật khẩu để mở tài liệu trên máy này.", "Enter the passphrase to open the materials on this device."],
   libGo: ["Mở", "Open"], libCancel: ["Huỷ", "Cancel"], libWrong: ["Sai mật khẩu.", "Wrong passphrase."], libWait: ["Đang mở…", "Opening…"],
   privateNote: ["Các bài này viết cùng Claude; nếu link chưa mở được, nhắn mình để xin quyền xem.", "These lessons were written with Claude; if a link doesn't open, message me for access."],
@@ -1215,7 +1215,7 @@ function lk(key, label, hash = "") {
   return `<button class="textbtn" data-lib="${esc(key)}" data-hash="${esc(hash)}">${label}</button>`;
 }
 const libNote = () => LIB ? `<p class="note term-note">${t(UI.libOpenNote)}</p>`
-  : `<p class="note term-note">${t(UI.libNote)} <a href="mailto:${esc(ME.emails[0].address)}">${esc(ME.emails[0].address)}</a></p>`;
+  : `<p class="note term-note">${t(UI.libNote)} <a href="mailto:${esc(ME.emails[0].address)}">${esc(ME.emails[0].address)}</a> · <button type="button" class="textbtn" data-libopen>${t(UI.libOwner)}</button></p>`;
 const b64d = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
 const b64e = (b) => btoa(String.fromCharCode(...b));
 async function libOpen(path, K) {
@@ -1247,10 +1247,13 @@ async function libFile(btn) {
   const url = await libBlob(e.f, e.t); if (w) { w.opener = null; w.location = url + btn.dataset.hash; } else location.href = url;
 }
 function libPaint() { $("#libBtn").textContent = t(LIB ? UI.libLock : UI.libBtn); }
+function libAsk() {
+  $("#libTitle").textContent = t(UI.libTitle); $("#libAsk").textContent = t(UI.libAsk); $("#libGo").textContent = t(UI.libGo);
+  $("#libCancel").textContent = t(UI.libCancel); $("#libMsg").textContent = ""; $("#libPass").value = ""; $("#libDlg").showModal(); $("#libPass").focus();
+}
 $("#libBtn").onclick = () => {
   if (LIB) { LIB = LIBK = null; store.set("portfolio-lib", ""); render(); return libPaint(); }
-  $("#libTitle").textContent = t(UI.libTitle); $("#libAsk").textContent = t(UI.libAsk); $("#libGo").textContent = t(UI.libGo);
-  $("#libCancel").textContent = t(UI.libCancel); $("#libMsg").textContent = ""; $("#libPass").value = ""; $("#libDlg").showModal();
+  libAsk();
 };
 $("#libCancel").onclick = () => $("#libDlg").close();
 $("#libForm").onsubmit = async (ev) => {
@@ -1275,6 +1278,7 @@ document.addEventListener("click", (e) => {
     if (open) { btn.setAttribute("aria-expanded", "true"); $("#" + btn.getAttribute("aria-controls")).hidden = false; }
     return;
   }
+  if (q("[data-libopen]")) return libAsk();
   if (q("[data-lib]")) { libFile(q("[data-lib]")).catch(() => {}); return; }
   const vid = q("[data-video]");
   if (vid) { const v = $("#vidPlayer"); v.src = vid.dataset.video; v.poster = vid.dataset.poster; $("#vidDlg").showModal(); v.play().catch(() => {}); return; }
@@ -1302,6 +1306,8 @@ render();
 libPaint();
 loadGitHub();
 const savedKey = store.get("portfolio-lib");
+// Lối tắt cho chủ: đánh dấu https://ngqacuongg.github.io/#library để mở thẳng hộp mật khẩu
+if (location.hash === "#library" && !savedKey) libAsk();
 if (savedKey) libLoad(b64d(savedKey)).then(() => { render(); libPaint(); }).catch(() => store.set("portfolio-lib", ""));   // khoá cũ (đã đổi mật khẩu) thì bỏ
 </script>
 </body>
