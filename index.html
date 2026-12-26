@@ -721,8 +721,16 @@ const ME = {
       ] },
     { who: ["Tự học", "Self-study"],
       title: ["Trục ruột–não: 36 tuần từ vi sinh tới não", "The gut–brain axis: 36 weeks from microbes to brain"],
-      text: ["Dự án tự học riêng, 36 tuần: nền thần kinh và vi sinh ở hai đầu của trục, các con đường truyền tín hiệu (nội tiết, chất chuyển hoá, phế vị, miễn dịch), công cụ thí nghiệm, lâm sàng và dinh dưỡng, thống kê và dữ liệu vi sinh, rồi tổng hợp thành một bài tổng quan ngắn. Mỗi khẳng định đều gắn nhãn mức bằng chứng; cứ vài tuần có một bài kiểm tra tổng hợp. Đang học tuần 3.",
-             "My own self-study project over 36 weeks: the neuroscience and microbiology at both ends of the axis, the signalling routes (endocrine, metabolite, vagal, immune), experimental tools, clinical work and nutrition, statistics and microbiome data, then a short review to pull it together. Every claim carries an evidence label, and every few weeks a checkpoint tests the whole picture. Currently in week 3."],
+      text: ["Dự án tự học riêng, 36 tuần: nền thần kinh và vi sinh ở hai đầu của trục, các con đường truyền tín hiệu (nội tiết, chất chuyển hoá, phế vị, miễn dịch), công cụ thí nghiệm, lâm sàng và dinh dưỡng, thống kê và dữ liệu vi sinh, rồi tổng hợp thành một bài tổng quan ngắn. Mỗi khẳng định đều gắn nhãn mức bằng chứng; cứ vài tuần có một bài kiểm tra tổng hợp. Đã có đủ bài giảng và thực hành cho cả 36 tuần; mình đang học tuần 3.",
+             "My own self-study project over 36 weeks: the neuroscience and microbiology at both ends of the axis, the signalling routes (endocrine, metabolite, vagal, immune), experimental tools, clinical work and nutrition, statistics and microbiome data, then a short review to pull it together. Every claim carries an evidence label, and every few weeks a checkpoint tests the whole picture. Lessons and practice pages are ready for all 36 weeks; I'm currently in week 3."],
+      parts: [
+        { from: 1, to: 7, title: ["Nền tảng: hai đầu của trục", "Foundations: both ends of the axis"] },
+        { from: 8, to: 14, title: ["Các con đường truyền tín hiệu", "The signalling routes"] },
+        { from: 15, to: 21, title: ["Chiều sâu: mạch, công cụ và đo lường", "Depth: circuits, tools and measurement"] },
+        { from: 22, to: 27, title: ["Lâm sàng và dinh dưỡng", "Clinical work and nutrition"] },
+        { from: 28, to: 32, title: ["Phương pháp và dữ liệu", "Methods and data"] },
+        { from: 33, to: 36, title: ["Sản phẩm: mini-review và bài nói", "Output: a mini-review and a talk"] },
+      ],
       art: "img/illus-selfstudy-gutbrain.svg",
       lessons: [
         { n: 1, title: ["Hệ vi sinh vật ruột: sinh thái và cấu trúc", "The gut microbiome: ecology and structure"], lesson: "@4c997d1b3a", practice: "@9cc6f9dce6" },
@@ -733,6 +741,34 @@ const ME = {
         { n: 6, title: ["Sinh lý ruột: hàng rào, nội tiết và miễn dịch", "Gut physiology: barrier, hormones and immunity"], lesson: "@b92243cad8", practice: "@31f4b8ac05" },
         { n: 7, title: ["Kiểm tra tổng hợp 1: hai đầu của trục", "Checkpoint 1: both ends of the axis"], lesson: "@f981369d4e", practice: "@ed29510e98" },
         { n: 8, title: ["Con đường nội tiết: vi sinh và trục HPA", "The endocrine route: microbes and the HPA axis"], lesson: "@6ae64995a1", practice: "@c58920d1f8" },
+        { n: 9, title: ["Con đường chất chuyển hoá: SCFA và 4EPS", "The metabolite route: SCFAs and 4EPS"], lesson: "@3abf318eea", practice: "@941abec426" },
+        { n: 10, title: ["Tuần ôn: vẽ lại sáu hình từ trí nhớ", "Review week: redrawing six figures from memory"], lesson: "@9f7983f5db", practice: "@8c254a09bc" },
+        { n: 11, title: ["Mạch hành vi xã hội: BNST và neuron CaMKII", "Social behaviour circuits: the BNST and CaMKII neurons"], lesson: "@c4c5d22a0d", practice: "@1d388ae383" },
+        { n: 12, title: ["Serotonin trong trục ruột–não", "Serotonin in the gut–brain axis"], lesson: "@e4c9fa29ed", practice: "@767fd88508" },
+        { n: 13, title: ["Kiểm tra tổng hợp 2: các con đường", "Checkpoint 2: the signalling routes"], lesson: "@86a6552907", practice: "@972cfb1962" },
+        { n: 14, title: ["Tuần ôn bằng flashcard", "Flashcard review week"], practice: "@945d2f6bdf" },
+        { n: 15, title: ["Con đường thần kinh phế vị", "The vagal route"], lesson: "@45f0ad341d", practice: "@e3f14087ce" },
+        { n: 16, title: ["Con đường miễn dịch", "The immune route"], lesson: "@bb03c4c43b", practice: "@9966544036" },
+        { n: 17, title: ["Phương pháp đo hành vi", "Measuring behaviour"], lesson: "@9effd18c36", practice: "@cb492e9b22" },
+        { n: 18, title: ["Công cụ thao tác mạch thần kinh", "Tools for manipulating neural circuits"], lesson: "@630ee44305", practice: "@a7c8c3219e" },
+        { n: 19, title: ["Công cụ đo: từ mẫu tới con số", "Measurement tools: from sample to number"], lesson: "@4bdb83d068", practice: "@f5c55ec654" },
+        { n: 20, title: ["Kiểm tra tổng hợp 3: thiết kế một thí nghiệm", "Checkpoint 3: designing an experiment"], lesson: "@1af832cd53", practice: "@76ba190544" },
+        { n: 21, title: ["Tập phỏng vấn và viết thư khoa học", "Interview practice and scientific letters"], lesson: "@d580d4fc53", practice: "@468f990bed" },
+        { n: 22, title: ["Sinh lý tâm lý ở người", "Human psychophysiology"], lesson: "@30806ee451", practice: "@cf288edfe6" },
+        { n: 23, title: ["Dinh dưỡng cho não", "Nutrition for the brain"], lesson: "@aca22a0d18", practice: "@383f6a7f46" },
+        { n: 24, title: ["Can thiệp: probiotic, prebiotic, psychobiotic, FMT", "Interventions: probiotics, prebiotics, psychobiotics, FMT"], lesson: "@c553d16125", practice: "@6d94fa122d" },
+        { n: 25, title: ["Thần kinh và tâm thần lâm sàng", "Clinical neurology and psychiatry"], lesson: "@56929fb46b", practice: "@77c69bf04b" },
+        { n: 26, title: ["Thoái hoá thần kinh và trục gan–ruột–não", "Neurodegeneration and the liver–gut–brain axis"], lesson: "@b6a335904c", practice: "@85a7df434e" },
+        { n: 27, title: ["Kiểm tra tổng hợp 4: đọc Methods một bài lạ", "Checkpoint 4: reading the Methods of an unfamiliar paper"], lesson: "@73018ff113", practice: "@9c473eea34" },
+        { n: 28, title: ["Thống kê cho thiết kế thí nghiệm", "Statistics for experimental design"], lesson: "@82dd0c59c3", practice: "@4d971f5141" },
+        { n: 29, title: ["Dữ liệu thành phần và tin sinh vi sinh", "Compositional data and microbiome bioinformatics"], lesson: "@82ee7a8b79", practice: "@b52218669f" },
+        { n: 30, title: ["Suy luận nhân quả", "Causal inference"], lesson: "@1e4faf6639", practice: "@228a018f6b" },
+        { n: 31, title: ["Máy học trên dữ liệu vi sinh", "Machine learning on microbiome data"], lesson: "@b82230c544", practice: "@ce725f5b61" },
+        { n: 32, title: ["Kiểm tra tổng hợp 5: điểm yếu hệ thống của ngành", "Checkpoint 5: the field's systematic weaknesses"], lesson: "@f80ea3d194", practice: "@18ee26a7fc" },
+        { n: 33, title: ["Mini-review: bản nháp", "Mini-review: first draft"], lesson: "@b1cc56035d", practice: "@1a6206297e", draft: "@ee4cb6a8d7" },
+        { n: 34, title: ["Hoàn thiện mini-review và hình", "Finishing the mini-review and its figure"], lesson: "@0a7c592813", practice: "@a6119ca468" },
+        { n: 35, title: ["Bài nói 20 phút kiểu lab meeting", "A 20-minute lab-meeting talk"], lesson: "@98ed696731", practice: "@ff45b2b0e4" },
+        { n: 36, title: ["Tổng hợp cả khoá", "Pulling the course together"], lesson: "@8ce0112afe", practice: "@e68e672d23" },
       ] },
     { who: ["Tự học", "Self-study"],
       title: ["Network Spreading: protein lan kiểu prion", "Network Spreading: prion-like protein spread"],
@@ -922,7 +958,7 @@ const UI = {
   libTitle: ["Thư viện riêng", "Private library"], libAsk: ["Nhập mật khẩu để mở tài liệu trên máy này.", "Enter the passphrase to open the materials on this device."],
   libGo: ["Mở", "Open"], libCancel: ["Huỷ", "Cancel"], libWrong: ["Sai mật khẩu.", "Wrong passphrase."], libWait: ["Đang mở…", "Opening…"],
   privateNote: ["Các bài này viết cùng Claude; nếu link chưa mở được, nhắn mình để xin quyền xem.", "These lessons were written with Claude; if a link doesn't open, message me for access."],
-  lessonN: ["Bài", "Lesson"], partN: ["Phần", "Part"], lessonsN: ["Bài", "Lessons"], lessonLink: ["bài giảng", "lesson"], practiceLink: ["thực hành", "practice"], videoLink: ["video", "video"],
+  lessonN: ["Bài", "Lesson"], partN: ["Phần", "Part"], lessonsN: ["Bài", "Lessons"], lessonLink: ["bài giảng", "lesson"], practiceLink: ["thực hành", "practice"], videoLink: ["video", "video"], draftLink: ["bản nháp", "draft"],
   schoolTitle: ["Ở trường: Python và dữ liệu", "At university: Python and data"], buildTitle: ["Tự làm: công cụ cho mình", "On my own: tools for myself"],
   receiptTitle: ["Hoạt động GitHub", "GitHub activity"], liveLoading: ["đang lấy dữ liệu…", "fetching…"],
   liveFail: ["Chưa lấy được dữ liệu, xem tại", "Couldn't reach GitHub; see"], repos: ["repo công khai", "public repos"], lastPush: ["lần push cuối", "last push"],
@@ -1232,7 +1268,7 @@ function paintGitHub() {
 }
 const link2 = (u) => Array.isArray(u) ? t(u) : u;   // link một ngôn ngữ, hoặc [vi, en]
 const lessonLi = (l) => `<li><span class="ln">${t(UI.lessonN)} ${l.n}</span><span class="lt">${t(l.title)}</span>
-          <span class="ll">${lk(link2(l.lesson), t(UI.lessonLink))} · ${lk(link2(l.practice), t(UI.practiceLink))}${l.video ? ` · ${lk(l.video, t(UI.videoLink))}` : ""}</span></li>`;
+          <span class="ll">${[l.lesson && lk(link2(l.lesson), t(UI.lessonLink)), l.practice && lk(link2(l.practice), t(UI.practiceLink)), l.draft && lk(l.draft, t(UI.draftLink)), l.video && lk(l.video, t(UI.videoLink))].filter(Boolean).join(" · ")}</span></li>`;
 
 /* ==================================================================
    GIAO DIỆN "BÀI BÁO KHOA HỌC": các mục đánh số, mỗi mục dùng chung ba thành phần
